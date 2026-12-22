@@ -4,7 +4,6 @@
   display: flex; align-items: stretch;
   background: var(--header); color: var(--ink);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(10px);
   transition: background-color var(--theme-time), color var(--theme-time), border-color var(--theme-time);
 }
 .hd-cell {

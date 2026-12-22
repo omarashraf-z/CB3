@@ -61,8 +61,8 @@
 /* night: the lamps are on in the rooms (a warm light over the whole room) */
 .bw-glass::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 200, 130, .34), rgba(140, 80, 24, .38));
-  mix-blend-mode: multiply;
-  opacity: 0; transition: opacity var(--theme-time);
+  background: linear-gradient(180deg, rgba(255, 196, 120, .16), rgba(110, 60, 14, .26));
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--theme-time), visibility 0s linear var(--theme-time);
 }
-[data-theme="night"] .bw-glass::before { opacity: 1; }
+[data-theme="night"] .bw-glass::before { opacity: 1; visibility: visible; transition: opacity var(--theme-time), visibility 0s; }

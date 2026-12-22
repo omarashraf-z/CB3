@@ -45,7 +45,7 @@ export function StudioScene({ compact }: { compact: boolean }) {
   return (
     <section className="scene scene-studio" id="scene-studio" aria-labelledby="about-title">
       <div className="studio-wall wall" data-layer />
-      <div className="studio-content">
+      <div className="studio-content" data-layer>
         <div className="studio-grid">
           <div className="st-win st-who">
             <div className="pane">

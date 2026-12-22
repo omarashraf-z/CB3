@@ -136,8 +136,8 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
         start: 'top top',
         end: 'bottom bottom',
         animation: master,
-        // a touch of smoothing on top of the glide
-        scrub: 0.15,
+        // the scroll is already smoothed once; the camera follows it exactly (no lag behind it)
+        scrub: true,
         // scenes may size their moves from the screen: recompute them on resize
         invalidateOnRefresh: true,
         onUpdate: (self) => {
@@ -231,6 +231,8 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
     // click and a pause is enough to go on, and the camera never rests halfway through a move.
     let anchor: number | null = null
     let gestureStart = 0 // where the page was when the current scroll gesture began
+    let peak = 0 // the biggest wheel step of the current gesture
+    let lastSize = 0
     const PUSH = 80 // px: a push this far (or 15% of the way, if that's less) counts
     const snapTo = (zone: [number, number], toward: number) => {
       clearTimeout(snapTimer)
@@ -275,10 +277,18 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       const now = performance.now()
       const newGesture = now - lastInput > QUIET
       lastInput = now
-      if (newGesture) gestureStart = freeTarget ?? scrollY
       if (locked) return
       if (Math.abs(e.deltaY) < 1 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)
+      // Trackpads (MacBooks above all) keep sending a long tail of tiny, shrinking scroll events
+      // for a second or more after the fingers lift. Once a flick has faded to a trickle, ignore
+      // the rest, so the camera settles right away instead of creeping on and settling late.
+      const size = Math.abs(dy)
+      if (newGesture || size > lastSize * 1.5) { gestureStart = freeTarget ?? scrollY; peak = 0 }
+      const tail = peak > 12 && size <= lastSize && size < peak * 0.12
+      lastSize = size
+      peak = Math.max(peak, size)
+      if (tail) return
       const pos = freeTarget ?? scrollY
       const zone = zoneAt(pos)
       if (zone) {

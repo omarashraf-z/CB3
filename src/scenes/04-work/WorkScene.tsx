@@ -111,7 +111,7 @@ export function WorkScene() {
 
   return (
     <section className="scene scene-work" id="scene-work" aria-labelledby="work-title">
-      <div className="work-room">
+      <div className="work-room" data-layer>
         <header className="work-side">
           <p className="label">{w.label}</p>
           <h2 id="work-title" className="t">{w.title}</h2>
@@ -136,7 +136,7 @@ export function WorkScene() {
           <span className="work-track"><span className="work-progress" style={{ transform: `scaleX(${1 / N})` }} /></span>
         </div>
         <div className="strip-wrap">
-          <ol className="strip">{PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} load={load} />)}</ol>
+          <ol className="strip" data-layer>{PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} load={load} />)}</ol>
         </div>
       </div>
     </section>

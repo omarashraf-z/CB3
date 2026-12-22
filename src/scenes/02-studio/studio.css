@@ -1,6 +1,7 @@
 /* The building's wall, up close: dark stone with a line at every course. Shared with scene 03. */
 .wall {
-  position: absolute; inset: 0;
+  /* twice the screen tall: the camera slides it up (scene 03) instead of repainting it */
+  position: absolute; inset: 0 0 -100% 0;
   background-color: var(--wall);
   background-image: repeating-linear-gradient(to bottom, transparent 0 calc(33 * var(--u)), var(--wall-line) calc(33 * var(--u)) calc(34 * var(--u)));
   transition: background-color var(--theme-time);

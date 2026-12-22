@@ -10,7 +10,7 @@ export function Skyline({ moon = [930, 318], className = '' }: { moon?: [number,
   const halo = useId()
   const [mx, my] = moon
   return (
-    <div className={`skyline ${className}`} aria-hidden="true">
+    <div className={`skyline ${className}`} aria-hidden="true" data-layer>
       <svg className="sky-moon" viewBox={VIEWBOX} preserveAspectRatio={ASPECT}>
         <defs>
           <radialGradient id={halo}>
