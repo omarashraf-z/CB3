@@ -129,7 +129,7 @@ export function BoysScene() {
           </div>
           <p className="boys-intro">{site.boys.intro}</p>
         </header>
-        <div className="boys-row" data-layer>
+        <div className="boys-row">
           {CHARACTERS.map((c, i) => (
             <div key={c.id} className="bw" data-i={i}>
               <div className="bw-glass"><Room c={c} load={load} /></div>

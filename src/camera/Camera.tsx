@@ -38,8 +38,10 @@ export function useSceneTimeline(id: string, build: SceneBuilder) {
 
 /** How long one scroll takes, in seconds, for a move of `distance` screens. Tweak here to speed up or slow down. */
 const glideTime = (distance: number) => Math.min(1.5, Math.max(0.7, 0.6 + distance * 0.3))
-/** Long trips: the header button, Home and End. */
-const LONG_GLIDE = 1.7
+/** Jumps further than this (in screens) cut instead of gliding: see `cut` below. */
+const CUT_OVER = 1.5
+const FADE_OUT = 220 // ms
+const FADE_IN = 380 // ms
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
@@ -50,8 +52,8 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
   const restsRef = useRef<number[]>([])
   const freeRef = useRef<[number, number][]>([])
   const triggerRef = useRef<ScrollTrigger | null>(null)
-  // glides the camera to a scroll position (set up in the effect below); used by goTo too
-  const glideRef = useRef<((target: number, duration?: number) => void) | null>(null)
+  // moves the camera to a scroll position (set up in the effect below); used by goTo too
+  const moveRef = useRef<((target: number) => void) | null>(null)
 
   const total = scenes.reduce((s, sc) => s + sc.length, 0)
 
@@ -69,8 +71,7 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
         const unit = (st.end - st.start) / total
         const r = scenes[idx].rests
         const target = st.start + (startAt + (r[Math.min(rest, r.length - 1)] ?? 0)) * unit
-        const far = Math.abs(target - scrollY) / unit > 1.5
-        glideRef.current?.(target, far ? LONG_GLIDE : undefined)
+        moveRef.current?.(target)
       } else {
         document.getElementById(`scene-${id}`)?.scrollIntoView({ behavior: 'auto' })
       }
@@ -193,7 +194,34 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
         },
       })
     }
-    glideRef.current = glide
+
+    // A jump across the site (the header buttons, Home, End) doesn't rush the camera through every
+    // scene on the way, which flashed each one past: it cuts, like a film edit. The picture dips
+    // out, the camera is put straight at the new stop, and the picture comes back.
+    let cutTimer = 0
+    const cut = (target: number) => {
+      if (Math.abs(target - scrollY) < 2) return
+      locked = true
+      gliding = true
+      root.classList.add('cam-cut')
+      clearTimeout(cutTimer)
+      cutTimer = window.setTimeout(() => {
+        lenis.scrollTo(target, { immediate: true, force: true })
+        ScrollTrigger.update()
+        anchor = zoneAt(target) ? target : null
+        // two frames for the new picture to be drawn before it fades back in
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          root.classList.remove('cam-cut')
+          cutTimer = window.setTimeout(() => { gliding = false; releaseWhenQuiet() }, FADE_IN)
+        }))
+      }, FADE_OUT)
+    }
+    /** Near: glide there. Far: cut there. */
+    const move = (target: number) => {
+      if (Math.abs(target - scrollY) / unit() > CUT_OVER) cut(target)
+      else glide(target)
+    }
+    moveRef.current = move
 
     /** Glide to the next stop up or down from `from` (default: where the page is now). */
     const step = (dir: number, from = scrollY) => {
@@ -372,7 +400,7 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       else if (e.key === 'Home' || e.key === 'End') {
         e.preventDefault()
         const pts = restPx()
-        if (!locked && pts.length) glide(e.key === 'Home' ? pts[0] : pts[pts.length - 1], LONG_GLIDE)
+        if (!locked && pts.length) move(e.key === 'Home' ? pts[0] : pts[pts.length - 1])
         return
       }
       if (!dir) return
@@ -418,8 +446,9 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       clearTimeout(quietTimer)
       clearTimeout(settleTimer)
       clearTimeout(snapTimer)
-      glideRef.current = null
-      root.classList.remove('cam-moving')
+      moveRef.current = null
+      clearTimeout(cutTimer)
+      root.classList.remove('cam-moving', 'cam-cut')
       ctx.revert()
       triggerRef.current = null
       gsap.ticker.remove(tick)
