@@ -125,11 +125,12 @@ function specks(seed: number, color: string) {
   return s
 }
 /**
- * Three birds, in the open sky between the wordmark and the text on the right (skyline units).
- * Drawn apart from the skyline image (src/city/Skyline.tsx) so they can hide where the text would
- * cover them (phones) and at night.
+ * Three birds (x, y, size). Drawn apart from the skyline image and placed on the screen
+ * (src/city/skyline.css → .sky-birds), so they sit at the same spot, in the open sky between the
+ * wordmark and the text, on every screen; they hide on phones and at night.
  */
-export const BIRDS: [number, number, number][] = [[846, 252, 1], [870, 240, 0.8], [890, 258, 0.9]]
+export const BIRDS: [number, number, number][] = [[8, 16, 1], [32, 4, 0.8], [52, 22, 0.9]]
+export const BIRDS_BOX = '0 -2 60 32'
 export const birdPath = ([x, y, k]: [number, number, number]) => `M${x - 6 * k} ${y + 2 * k} q${6 * k} -6 ${6 * k} 0 q0 -6 ${6 * k} 0`
 
 /** The drawing space every skyline layer shares: 1440 × 900, anchored to the bottom of the screen. */

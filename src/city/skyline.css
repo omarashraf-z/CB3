@@ -18,8 +18,16 @@
 [data-theme="night"] .sky-night, [data-theme="night"] .sky-moon { opacity: 1; }
 [data-theme="night"] .sky-day { opacity: 0; }
 
-/* the birds fly by day, and only where the sky is open: on phones the words fill it */
-.sky-birds { transition: opacity var(--theme-time) ease; }
+/* the birds fly by day, and only where the sky is open: on phones the words fill it.
+   Placed on the screen (not on the skyline drawing, which crops differently on wide screens):
+   just right of the middle, a little below the wordmark's top, the same on every screen. */
+.skyline > .sky-birds {
+  inset: auto;
+  left: calc(50% + 120 * var(--u)); top: calc(var(--header-h) + 176 * var(--u));
+  width: calc(60 * var(--u)); height: calc(32 * var(--u)); min-width: 44px; min-height: 23px;
+  overflow: visible;
+  transition: opacity var(--theme-time) ease;
+}
 [data-theme="night"] .sky-birds { opacity: 0; }
 @media (max-width: 760px), (max-aspect-ratio: 9/10) { .sky-birds { display: none; } }
 
