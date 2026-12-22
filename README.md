@@ -2,7 +2,7 @@
 
 The Cityboys website: one page that works like a camera. You start over a monochrome Cairo skyline,
 and every scroll takes you closer: into one building and its windows (who we are), up the wall to
-the boys' five lit rooms and into each one, through the middle window into the work, and back out
+the boys' five lit rooms and into each one, through the last boy's window into the work, and back out
 to the city to get in touch. A night-mode switch in the header turns the city to night and the moon
 rises over it.
 
