@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { ASPECT, BIRDS, DAY, NIGHT, VIEWBOX, birdPath, skylineUrl } from './skyline'
+import { ASPECT, BIRDS, BIRDS_BOX, DAY, NIGHT, VIEWBOX, birdPath, skylineUrl } from './skyline'
 import './skyline.css'
 
 /**
@@ -27,7 +27,7 @@ export function Skyline({ moon = [930, 318], className = '' }: { moon?: [number,
       </svg>
       <img className="sky-night" src={skylineUrl(NIGHT)} alt="" draggable={false} />
       <img className="sky-day" src={skylineUrl(DAY)} alt="" draggable={false} />
-      <svg className="sky-birds" viewBox={VIEWBOX} preserveAspectRatio={ASPECT}>
+      <svg className="sky-birds" viewBox={BIRDS_BOX}>
         {BIRDS.map((b, i) => <path key={i} d={birdPath(b)} fill="none" stroke={DAY.bird} strokeWidth="1.2" />)}
       </svg>
     </div>
