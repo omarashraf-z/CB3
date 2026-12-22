@@ -1,0 +1,134 @@
+/* The building's wall, up close: dark stone with a line at every course. Shared with scene 03. */
+.wall {
+  position: absolute; inset: 0;
+  background-color: var(--wall);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(33 * var(--u)), var(--wall-line) calc(33 * var(--u)) calc(34 * var(--u)));
+  transition: background-color var(--theme-time);
+}
+
+/* A window: dark frame, a sill under it, and a pane of light. */
+.st-win, .bw-glass {
+  position: relative;
+  border: calc(9 * var(--u)) solid var(--frame);
+  background: var(--pane);
+  color: var(--pane-ink);
+  transition: background-color var(--theme-time);
+}
+.st-win::after, .bw-glass::after {
+  content: ""; position: absolute; pointer-events: none;
+  left: calc(-17 * var(--u)); right: calc(-17 * var(--u));
+  top: calc(100% + 9 * var(--u)); height: calc(9 * var(--u));
+  background: var(--sill);
+}
+.pane { position: absolute; inset: 0; overflow: hidden; display: block; }
+
+.studio-content { position: absolute; inset: var(--header-h) 0 0; overflow: hidden; }
+.studio-grid {
+  position: absolute;
+  inset: calc(49 * var(--u)) calc(63 * var(--u)) calc(75 * var(--u));
+  display: grid;
+  grid-template-columns: 318fr 578fr 318fr;
+  grid-template-rows: 348fr 336fr;
+  grid-template-areas: "who about work" "crew about boys";
+  gap: calc(32 * var(--u)) calc(50 * var(--u));
+}
+.st-who { grid-area: who; }
+.st-crew { grid-area: crew; }
+.st-about { grid-area: about; }
+.st-work { grid-area: work; text-align: left; padding: 0; }
+.st-boys { grid-area: boys; }
+
+.st-who .pane { padding: calc(24 * var(--u)); }
+.st-who .label { opacity: .55; }
+.st-who h2 { font-size: calc(36 * var(--u)); margin-top: calc(18 * var(--u)); }
+
+/* the crew: a dark window, the roles in big type, solid and outlined */
+.st-crew { background: #141413; color: var(--on-wall); }
+.st-crew .pane { padding: calc(22 * var(--u)) calc(22 * var(--u)); }
+.crew-top { display: flex; justify-content: space-between; }
+.crew-top .label:first-child { opacity: .6; }
+.on-set { color: var(--orange); display: inline-flex; align-items: center; gap: 6px; }
+.on-set .dot { width: 6px; height: 6px; }
+.crew-roles {
+  margin-top: calc(16 * var(--u));
+  font-weight: 800; font-size: calc(28 * var(--u)); line-height: 1.06; letter-spacing: -.035em;
+}
+.role { white-space: nowrap; }
+.outline { color: transparent; -webkit-text-stroke: 1px var(--on-wall); }
+.slash { color: var(--orange); font-weight: 500; margin-left: .05em; }
+
+/* about: the big window, with a transom on top */
+.st-about .pane { display: flex; flex-direction: column; }
+.about-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  height: calc(52 * var(--u)); padding: 0 calc(28 * var(--u)); flex: none;
+  border-bottom: calc(9 * var(--u)) solid var(--frame);
+}
+.about-bar .label:last-child { opacity: .5; }
+.about-body { padding: calc(52 * var(--u)) calc(44 * var(--u)) 0; }
+.about-body h2 { font-size: calc(74 * var(--u)); }
+.about-body p { margin-top: calc(30 * var(--u)); font-size: max(13px, calc(18 * var(--u))); line-height: 1.6; opacity: .8; }
+.about-foot {
+  margin: auto calc(44 * var(--u)) calc(44 * var(--u)); padding-top: calc(16 * var(--u));
+  border-top: 1px solid currentColor;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.about-wm { width: calc(120 * var(--u)); height: auto; flex: none; }
+
+/* the work: a window onto the latest campaign */
+.st-work { cursor: pointer; }
+.st-work .pane { display: flex; flex-direction: column; }
+.work-cover { width: 100%; flex: 1; min-height: 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.st-work:hover .work-cover { transform: scale(1.04); }
+.work-code { position: absolute; left: calc(16 * var(--u)); top: calc(16 * var(--u)); color: #ecebe8; }
+.work-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: calc(80 * var(--u)); padding: 0 calc(16 * var(--u)); flex: none;
+  border-top: 1px solid var(--frame); background: var(--pane); transition: background-color var(--theme-time);
+}
+.work-bar > span:first-child { display: flex; flex-direction: column; gap: calc(7 * var(--u)); }
+.work-bar .label { opacity: .55; }
+.work-bar .t { font-size: calc(22 * var(--u)); }
+.arrow {
+  width: calc(46 * var(--u)); height: calc(46 * var(--u)); min-width: 34px; min-height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex: none;
+  background: var(--pane-ink); color: var(--pane); font-size: 17px;
+  transition: transform .3s;
+}
+.st-work:hover .arrow { transform: rotate(45deg); }
+
+.st-boys .pane { padding: calc(24 * var(--u)); }
+.st-boys p { font-size: max(13px, calc(16 * var(--u))); line-height: 1.6; opacity: .8; }
+.btn-dark { margin-top: calc(22 * var(--u)); background: var(--pane-ink); color: var(--pane); }
+
+/* -------- phones: one column of windows; the wall slides up to show the rest -------- */
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .st-win, .bw-glass { border-width: 6px; }
+  .st-win::after, .bw-glass::after { left: -12px; right: -12px; top: calc(100% + 6px); height: 6px; }
+  .studio-grid {
+    inset: 26px 18px auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "about about" "who work" "crew boys";
+    gap: 26px 16px;
+  }
+  .pane { position: relative; }
+  .st-win { min-height: 200px; }
+  .st-who .pane, .st-boys .pane { padding: 16px; }
+  .st-who h2 { font-size: 22px; margin-top: 12px; }
+  .crew-roles { font-size: 17px; margin-top: 12px; }
+  .st-crew .pane { padding: 14px; }
+  .about-bar { height: 40px; padding: 0 16px; border-bottom-width: 6px; }
+  .about-body { padding: 24px 18px 0; }
+  .about-body h2 { font-size: 40px; }
+  .about-body p { margin-top: 16px; font-size: 14px; }
+  .about-foot { margin: 22px 18px 18px; }
+  .about-wm { width: 84px; }
+  .st-work .pane { height: 100%; }
+  .work-cover { min-height: 120px; }
+  .work-bar { height: 64px; padding: 0 12px; }
+  .work-bar .t { font-size: 15px; }
+  .work-code { left: 12px; top: 12px; }
+  .st-boys p { font-size: 13px; }
+  .btn-dark { margin-top: 14px; padding: 12px 14px; font-size: 13px; white-space: normal; }
+}

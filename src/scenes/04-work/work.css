@@ -1,0 +1,66 @@
+.scene-work { background: var(--bg); color: var(--ink); transition: background-color var(--theme-time), color var(--theme-time); }
+.work-room { position: absolute; inset: 0; }
+
+.work-side { position: absolute; left: calc(56 * var(--u)); top: calc(var(--header-h) + 90 * var(--u)); width: calc(340 * var(--u)); }
+.work-side .label { opacity: .55; }
+.work-side h2 { font-size: calc(72 * var(--u)); margin-top: calc(18 * var(--u)); }
+
+.work-infos { position: absolute; left: calc(56 * var(--u)); top: calc(var(--header-h) + 300 * var(--u)); width: max(240px, calc(340 * var(--u))); }
+.work-info { position: absolute; inset: 0 0 auto; }
+.work-info p { font-size: max(13px, calc(16 * var(--u))); line-height: 1.6; opacity: .75; }
+.work-info .btn { margin-top: 22px; }
+
+.work-count {
+  position: absolute; left: calc(56 * var(--u)); top: calc(var(--header-h) + 530 * var(--u)); width: max(240px, calc(340 * var(--u)));
+  border-top: 1px solid var(--ink); padding-top: 16px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+}
+.count { display: flex; align-items: baseline; font-size: calc(56 * var(--u)); line-height: 1; }
+.count-roll { display: block; height: 1em; overflow: hidden; }
+.count-col { display: flex; flex-direction: column; }
+.count-col span { height: 1em; line-height: 1; }
+.count-of { opacity: .3; }
+.count-btns { display: flex; gap: 8px; }
+.count-btns .round { border-color: var(--ink); font-size: 17px; }
+.count-btns .solid { background: var(--ink); color: var(--bg); }
+.work-track { flex: 0 0 100%; margin-top: 20px; height: 2px; background: var(--line); }
+.work-progress { display: block; height: 100%; background: var(--orange); transform-origin: 0 50%; }
+
+.strip-wrap { position: absolute; left: calc(452 * var(--u)); right: 0; top: calc(var(--header-h) + 90 * var(--u)); bottom: 0; overflow: hidden; }
+.strip { display: flex; gap: calc(28 * var(--u)); }
+.card { flex: 0 0 calc(380 * var(--u)); }
+.card-img { position: relative; aspect-ratio: 400 / 480; overflow: hidden; background: var(--g1); }
+.card-img img, .card-img svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.card a:hover .card-img > :first-child { transform: scale(1.03); }
+.card-code { position: absolute; left: 16px; top: 16px; color: #1b1b1b; }
+.card-code.light { color: #ecebe8; }
+.card-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; }
+.card-title .t { font-size: max(17px, calc(26 * var(--u))); }
+.card-title .label { opacity: .5; }
+.card-client { margin-top: 6px; font-size: 14px; opacity: .65; }
+.card-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.card-tags li {
+  border: 1px solid currentColor; border-radius: 999px; padding: 4px 10px;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .7;
+}
+
+/* -------- phones: title and count on top, the strip, the blurb under it -------- */
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .work-side { left: 20px; right: 20px; width: auto; top: calc(var(--header-h) + 24px); }
+  .work-side h2 { font-size: 36px; margin-top: 8px; }
+  .work-count { left: auto; right: 20px; top: calc(var(--header-h) + 36px); width: auto; border: 0; padding: 0; gap: 10px; }
+  .count { font-size: 24px; }
+  .count-btns { display: none; }
+  .work-track { display: none; }
+  .strip-wrap { left: 20px; top: calc(var(--header-h) + 120px); }
+  .strip { gap: 14px; }
+  .card { flex-basis: min(72vw, 46vh); }
+  .card-tags { display: none; }
+  .work-infos { left: 20px; right: 20px; width: auto; top: calc(var(--header-h) + 120px + min(72vw, 46vh) * 1.2 + 76px); }
+}
+
+/* reduced motion: a plain list */
+.work-list { padding: calc(var(--header-h) + 40px) 22px 60px; max-width: 1200px; margin: 0 auto; }
+.work-list h2 { font-size: 48px; margin: 10px 0 30px; }
+.work-list ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; }
+.work-list .card { flex: none; }

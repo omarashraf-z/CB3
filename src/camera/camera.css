@@ -1,0 +1,81 @@
+/* Full motion: one sticky stage, scenes stacked on top of each other, the scroll drives the camera. */
+.journey {
+  position: relative;
+  height: calc((var(--screens) + 1) * 100lvh);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+.stage > .scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* Reduced motion: no camera. Scenes are plain sections, one under the other. */
+.stack > .scene {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* Set by the camera while scrolling: big layers move on the GPU, then redraw sharp at rest.
+   Scenes mark their moving layers with [data-layer]. */
+.cam-moving [data-layer] { will-change: transform; }
+
+/* ---------------------------------------------------------------------------------------------
+   Where every scene starts, before the camera gets to it (full motion only). The camera's moves
+   are all "to" tweens from these states, so they survive a resize or a refresh.
+   --------------------------------------------------------------------------------------------- */
+.stage > .scene-city { z-index: 1; }
+.stage > .scene-studio { z-index: 2; }
+.stage > .scene-boys { z-index: 3; }
+.stage > .scene-work { z-index: 4; }
+.stage > .scene-contact { z-index: 5; }
+
+[data-motion="full"] .scene-studio,
+[data-motion="full"] .scene-boys,
+[data-motion="full"] .scene-work,
+[data-motion="full"] .scene-contact { visibility: hidden; opacity: 0; }
+
+[data-motion="full"] .st-win { visibility: hidden; opacity: 0; transform: scale(.92); }
+[data-motion="full"] .boys-content { transform: translateY(100%); }
+[data-motion="full"] .boy-info { visibility: hidden; opacity: 0; transform: translateY(14px); }
+[data-motion="full"] .work-side > *,
+[data-motion="full"] .work-infos,
+[data-motion="full"] .work-count { visibility: hidden; opacity: 0; transform: translateY(24px); }
+[data-motion="full"] .strip-wrap { visibility: hidden; opacity: 0; transform: translateX(60px); }
+[data-motion="full"] .card { opacity: .42; }
+[data-motion="full"] .work-info { visibility: hidden; opacity: 0; transform: translateY(12px); }
+[data-motion="full"] .contact-sky { transform: scale(2.4); }
+[data-motion="full"] .contact-copy > *,
+[data-motion="full"] .contact-strip { visibility: hidden; opacity: 0; transform: translateY(24px); }
+
+/* Reduced motion: the scenes are plain sections, one under the other; nothing zooms. */
+[data-motion="reduced"] .studio-content { position: relative; inset: auto; padding-top: var(--header-h); }
+[data-motion="reduced"] .studio-grid {
+  position: relative; inset: auto;
+  margin: calc(49 * var(--u)) calc(63 * var(--u)) calc(75 * var(--u));
+  height: calc(100svh - var(--header-h) - 124 * var(--u));
+}
+[data-motion="reduced"] .scene-boys { background: var(--wall); padding: calc(var(--header-h) + 40px) 0 70px; }
+[data-motion="reduced"] .boys-content,
+[data-motion="reduced"] .boys-head,
+[data-motion="reduced"] .boys-row,
+[data-motion="reduced"] .boy-infos,
+[data-motion="reduced"] .boy-info { position: relative; inset: auto; }
+[data-motion="reduced"] .boys-head { margin: 0 calc(76 * var(--u)); }
+[data-motion="reduced"] .boys-row { margin: 40px calc(76 * var(--u)) 0; }
+[data-motion="reduced"] .boy-infos {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 36px;
+  margin: 60px calc(76 * var(--u)) 0;
+}
+[data-motion="reduced"] .boy-info { display: block; }
+[data-motion="reduced"] .boy-info h3 { font-size: 40px; }
+[data-motion="reduced"] .boy-list, [data-motion="reduced"] .boy-nav { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  [data-motion="reduced"] .studio-grid { height: auto; margin: 26px 18px 40px; }
+  [data-motion="reduced"] .boys-head, [data-motion="reduced"] .boys-row, [data-motion="reduced"] .boy-infos { margin-left: 20px; margin-right: 20px; }
+}

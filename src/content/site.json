@@ -1,0 +1,57 @@
+{
+  "_note": "The site's text. Titles in sentence case, body in lowercase (the page capitalises the first letter). Replace the placeholder copy with the real text.",
+  "city": {
+    "kicker": "Est. in the city — Cairo, Egypt",
+    "intro": "Creative production out of Cairo. Photography, film, direction, styling and casting, made from the people and places of the city.",
+    "primary": "View the work",
+    "secondary": "The studio"
+  },
+  "about": {
+    "label": "about",
+    "title": "The culture came first.",
+    "body": "a bunch of creatives from different sides of the city. one crew. sleeves rolled up, keen eye on. cityboys started with people already making things, knowing people and going places. the agency came after.",
+    "note": "make from what's already here."
+  },
+  "who": {
+    "label": "who we are",
+    "title": "One crew. Every side of the city.",
+    "roles": [
+      "photographers",
+      "directors",
+      "designers",
+      "stylists",
+      "models",
+      "producers",
+      "editors",
+      "graffiti artists"
+    ],
+    "body": "five boys, five rooms, five jobs. every lit window up there has one of us working in it.",
+    "note": "meet the boys ↓",
+    "work": {
+      "label": "The work",
+      "title": "See all campaigns"
+    }
+  },
+  "contact": {
+    "label": "work with us",
+    "title": "Out of ideas? We know a guy.",
+    "body": "creative production out of cairo. photography, film, direction, styling, casting. tell us what you're making. we'll figure it out.",
+    "note": "we got you.",
+    "cta": "hit up the boys",
+    "_links": "Leave a value empty to hide it. email: an address. instagram / tiktok: the handle without @. whatsapp: the number with country code, digits only (e.g. 201001234567).",
+    "email": "team@cityyboys.com",
+    "instagram": "cityboystudio",
+    "tiktok": "cityboysstudio",
+    "whatsapp": "",
+    "place": "Cairo, Egypt",
+    "signoff": "Born in the city. Built for wherever."
+  },
+  "boys": {
+    "title": "Five boys. Five rooms.",
+    "intro": "Every window is a room, and every room is a job. Scroll to step inside each one."
+  },
+  "work": {
+    "label": "The work",
+    "title": "Selected work."
+  }
+}

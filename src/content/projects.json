@@ -1,0 +1,71 @@
+{
+  "_note": "The work, in the order the film strip shows it. Placeholders built from the case studies in the brand book: replace or add your own. cover: an image file in public/projects/ (leave empty for a drawn placeholder). link: where 'see the work' goes (Instagram post, Vimeo, Behance…), or empty. tags: what the boys did, lowercase.",
+  "projects": [
+    {
+      "id": "swts",
+      "code": "SWTS-001",
+      "title": "Four jobs. One pair.",
+      "client": "Streetwear Egypt",
+      "year": "2026",
+      "tags": ["casting", "direction", "film", "stills"],
+      "blurb": "most denim ads are shot on jeans that have never been worn before. we cast four people who wear theirs out for a living.",
+      "cover": "",
+      "link": ""
+    },
+    {
+      "id": "waldorf",
+      "code": "WA-002",
+      "title": "Christmas at the Waldorf.",
+      "client": "Waldorf Astoria Cairo",
+      "year": "2025",
+      "tags": ["direction", "styling", "cinematography"],
+      "blurb": "the brief said luxury. the challenge was making it breathe.",
+      "cover": "",
+      "link": ""
+    },
+    {
+      "id": "magrabi",
+      "code": "MAG-003",
+      "title": "Precision in frame.",
+      "client": "Magrabi & DoctorM",
+      "year": "2025",
+      "tags": ["lighting", "casting", "wardrobe"],
+      "blurb": "healthcare that feels trustworthy, not clinical.",
+      "cover": "",
+      "link": ""
+    },
+    {
+      "id": "hermanos",
+      "code": "HER-004",
+      "title": "A brand, launched.",
+      "client": "Hermanos",
+      "year": "2025",
+      "tags": ["photography", "direction", "makeup", "styling", "graffiti"],
+      "blurb": "photographers, directors, makeup, styling and graffiti artists. one set.",
+      "cover": "",
+      "link": ""
+    },
+    {
+      "id": "born-in-cairo",
+      "code": "BIC-005",
+      "title": "Born in Cairo.",
+      "client": "Editorial",
+      "year": "2025",
+      "tags": ["editorial", "photography"],
+      "blurb": "magazine-cover logic. huge place name, partner marks along the bottom.",
+      "cover": "",
+      "link": ""
+    },
+    {
+      "id": "y-studios",
+      "code": "YS-006",
+      "title": "Q4 desert. 03 looks.",
+      "client": "Y Studios",
+      "year": "2025",
+      "tags": ["creative direction", "production"],
+      "blurb": "three looks, one desert, one long day.",
+      "cover": "",
+      "link": ""
+    }
+  ]
+}
