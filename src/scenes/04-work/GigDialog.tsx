@@ -3,6 +3,9 @@ import { createPortal } from 'react-dom'
 import { creditParts, photoSrc, type Project } from '../../content/projects'
 import { cap } from '../../lib/text'
 
+/** How far past its own pixels a photo may be enlarged before it looks soft. */
+const MAX_STRETCH = 1.2
+
 /** One photo on its own, as big as the screen allows: arrows, swipe or keys for the next one. */
 function Viewer({ p, at, go, close }: { p: Project; at: number; go: (d: number) => void; close: () => void }) {
   const n = p.photos.length
@@ -14,7 +17,14 @@ function Viewer({ p, at, go, close }: { p: Project; at: number; go: (d: number) 
       onClick={(e) => { if (e.target === e.currentTarget) close() }}
       onTouchStart={(e) => { x0.current = e.touches[0].clientX }}
       onTouchEnd={(e) => { if (x0.current === null) return; const dx = e.changedTouches[0].clientX - x0.current; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0.current = null }}>
-      <img key={at} src={photoSrc(p.photos[at])} alt={`${p.title}, ${p.line.toLowerCase()}: photo ${at + 1} of ${n}`} />
+      {/* As big as the screen allows, but never stretched far past the photo's own pixels on this
+          screen (it would go soft): a small photo on a Retina screen shows a little smaller instead. */}
+      <img key={at} src={photoSrc(p.photos[at])} alt={`${p.title}, ${p.line.toLowerCase()}: photo ${at + 1} of ${n}`}
+        onLoad={(e) => {
+          const im = e.currentTarget, s = MAX_STRETCH / devicePixelRatio
+          im.style.setProperty('--cap-w', `${Math.round(im.naturalWidth * s)}px`)
+          im.style.setProperty('--cap-h', `${Math.round(im.naturalHeight * s)}px`)
+        }} />
       <p className="viewer-count label">{at + 1} / {n}</p>
       <button ref={shut} type="button" className="viewer-close" onClick={close} aria-label="Back to all the photos">×</button>
       {n > 1 && <>
