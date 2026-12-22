@@ -50,7 +50,6 @@
 
 [data-motion="full"] .st-win { visibility: hidden; opacity: 0; transform: scale(.92); }
 [data-motion="full"] .boys-content { transform: translateY(100%); }
-[data-motion="full"] .boy-info { visibility: hidden; opacity: 0; transform: translateY(14px); }
 [data-motion="full"] .work-side > *,
 [data-motion="full"] .work-infos,
 [data-motion="full"] .work-count { visibility: hidden; opacity: 0; transform: translateY(24px); }
@@ -71,25 +70,14 @@
 [data-motion="reduced"] .scene-boys { background: var(--wall); padding: calc(var(--header-h) + 40px) 0 70px; }
 [data-motion="reduced"] .boys-content,
 [data-motion="reduced"] .boys-head,
-[data-motion="reduced"] .boys-row,
-[data-motion="reduced"] .boy-infos,
-[data-motion="reduced"] .boy-info { position: relative; inset: auto; }
+[data-motion="reduced"] .boys-row { position: relative; inset: auto; }
 [data-motion="reduced"] .boys-head { margin: 0 calc(76 * var(--u)); }
 [data-motion="reduced"] .boys-row { margin: 40px calc(76 * var(--u)) 0; }
-[data-motion="reduced"] .boy-infos {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 36px;
-  margin: 60px calc(76 * var(--u)) 0;
-}
-[data-motion="reduced"] .boy-info { display: block; }
-[data-motion="reduced"] .boy-info h3 { font-size: 40px; }
-[data-motion="reduced"] .boy-list, [data-motion="reduced"] .boy-nav { display: none; }
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
   [data-motion="reduced"] .studio-grid { height: auto; margin: 26px 18px 40px; }
-  [data-motion="reduced"] .boys-head, [data-motion="reduced"] .boys-row, [data-motion="reduced"] .boy-infos { margin-left: 20px; margin-right: 20px; }
+  [data-motion="reduced"] .boys-head, [data-motion="reduced"] .boys-row { margin-left: 20px; margin-right: 20px; }
 }
 
 /* Only the scene the camera is on takes clicks: the others are see-through to the pointer. */
 .stage > .scene { pointer-events: none; }
 .stage > .scene > * { pointer-events: auto; }
-.stage > .scene .boy-infos { pointer-events: none; }
-.stage > .scene .boy-info { pointer-events: auto; }

@@ -18,31 +18,7 @@
 .room { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bw-label { color: var(--on-wall); margin-top: calc(30 * var(--u)); font-size: max(9px, calc(10.5 * var(--u))); }
 
-/* the boy's details, beside his window */
-.boy-infos { position: absolute; inset: 0; pointer-events: none; }
-.boy-info {
-  position: absolute; left: 55%; right: calc(72 * var(--u)); top: var(--header-h); bottom: 0;
-  display: flex; flex-direction: column; justify-content: center;
-  color: var(--on-wall); pointer-events: auto;
-}
-.boy-info .label { opacity: .6; }
-.boy-info h3 { font-size: calc(84 * var(--u)); margin-top: calc(22 * var(--u)); }
-.boy-name { margin-top: 10px; font-size: 16px; opacity: .7; }
-.boy-line { margin-top: calc(22 * var(--u)); font-size: max(16px, calc(24 * var(--u))); line-height: 1.35; font-weight: 500; opacity: .9; }
-.boy-list { margin-top: calc(40 * var(--u)); }
-.boy-list li { border-top: 1px solid rgba(242, 238, 230, .16); }
-.boy-list button {
-  width: 100%; display: flex; justify-content: space-between; align-items: center;
-  padding: calc(12 * var(--u)) 0; font-size: max(14px, calc(17 * var(--u))); font-weight: 500; opacity: .45; text-align: left;
-  transition: opacity .2s;
-}
-.boy-list button:hover { opacity: .8; }
-.boy-list .on button { opacity: 1; font-weight: 700; }
-.boy-nav { margin-top: calc(28 * var(--u)); display: flex; gap: 12px; flex-wrap: wrap; }
-.btn-ghost { border: 1px solid rgba(242, 238, 230, .4); color: var(--on-wall); }
-.btn-light { background: var(--on-wall); color: #1b1b1b; }
-
-/* -------- phones: windows in two rows; the details under the window -------- */
+/* -------- phones: windows in two rows -------- */
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
   .boys-head { flex-direction: column; align-items: flex-start; gap: 12px; left: 20px; right: 20px; top: calc(var(--header-h) + 26px); }
   .boys-head h2 { font-size: 34px; margin-top: 10px; }
@@ -50,12 +26,6 @@
   .boys-row { left: 22px; right: 22px; top: calc(var(--header-h) + 210px); flex-wrap: wrap; justify-content: center; gap: 30px 16px; }
   .bw { flex: 0 0 calc((100% - 32px) / 3); }
   .bw-label { margin-top: 14px; font-size: 9px; letter-spacing: .1em; }
-  .boy-info { left: 22px; right: 22px; top: 58%; bottom: auto; display: block; }
-  .boy-info h3 { font-size: 40px; margin-top: 10px; }
-  .boy-line { margin-top: 10px; font-size: 16px; }
-  .boy-list { display: none; }
-  .boy-nav { margin-top: 16px; }
-  .boy-nav .btn { padding: 12px 16px; font-size: 13px; }
 }
 
 /* night: the lamps are on in the rooms (a warm light over the whole room) */
