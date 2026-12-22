@@ -37,9 +37,13 @@ npm run dev
 One sticky stage holds the five scenes. A single GSAP timeline, driven by ScrollTrigger, plays as
 the page scrolls; each scene adds its own camera moves through `useSceneTimeline` and lists its stops.
 
-- **One scroll = one stop.** Any wheel notch, swipe or arrow key glides to the next stop and never
-  stops in between. Home / End jump to the first / last stop.
-- **The work strip** scrolls like a normal page and settles on one campaign at a time.
+- **The camera follows the scroll.** Scroll a little and it moves a little; when the scrolling stops,
+  it settles on the nearest stop, leaning the way you were going (a small push, even one wheel
+  click, carries on to the next stop). It never rests halfway through a move.
+- **On touch screens** the page follows the finger; a flick keeps it gliding, then it settles.
+- **Arrow keys, Page Up/Down, Space and the header buttons** jump one stop (or straight to a
+  scene). Home / End jump to the first / last stop.
+- **The work strip** scrolls the same way and settles on one campaign at a time.
 - **Phones** get their own layouts (and one extra stop in the studio, where the wall slides up).
 - **Reduced motion:** if the visitor's device asks for less motion, the scenes are plain sections one
   under the other, with nothing zooming.
