@@ -125,7 +125,10 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       })
       if (master.duration() > total) console.warn('A scene runs past its length; check the scene timelines.')
       restsRef.current = rests
-      freeRef.current = frees
+      // The whole journey scrolls like a page: the camera follows the scroll, and when the
+      // scrolling stops it settles on a stop. (Scenes can still mark their own stretch with
+      // `free`; it's covered by this one.)
+      freeRef.current = rests.length > 1 ? [[rests[0], rests[rests.length - 1]], ...frees] : frees
 
       const sceneStarts = scenes.map((_, i) => scenes.slice(0, i).reduce((s, sc) => s + sc.length, 0))
       triggerRef.current = ScrollTrigger.create({
@@ -223,25 +226,28 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       const pts = restPx().filter((p) => p >= a - 2 && p <= b + 2)
       return pts.length ? pts.reduce((m, p) => (Math.abs(p - y) < Math.abs(m - y) ? p : m)) : y
     }
-    // the project the strip last settled on: a clear push away from it moves on to the next one
+    // The stop the camera last settled on (or is settling on). A clear push away from it carries
+    // on to the next stop that way, even if the scroll stopped short of halfway: a mouse-wheel
+    // click and a pause is enough to go on, and the camera never rests halfway through a move.
     let anchor: number | null = null
+    let gestureStart = 0 // where the page was when the current scroll gesture began
+    const PUSH = 80 // px: a push this far (or 15% of the way, if that's less) counts
     const snapTo = (zone: [number, number], toward: number) => {
       clearTimeout(snapTimer)
       const pts = restPx().filter((p) => p >= zone[0] - 2 && p <= zone[1] + 2)
       let target = nearestStopIn(zone, toward)
-      const from = anchor !== null && anchor >= zone[0] - 2 && anchor <= zone[1] + 2 ? anchor : null
-      const gap = pts.length > 1 ? Math.abs(pts[1] - pts[0]) : Infinity
-      if (from !== null && Math.abs(target - from) < 2 && Math.abs(toward - from) > gap * 0.15) {
-        // pushed past a nudge but not halfway: still go to the next project that way
-        const dir = Math.sign(toward - from)
-        target = (dir > 0 ? pts.find((p) => p > from + 2) : [...pts].reverse().find((p) => p < from - 2)) ?? target
+      const from = anchor !== null && anchor >= zone[0] - 2 && anchor <= zone[1] + 2 ? anchor : nearestStopIn(zone, gestureStart)
+      const dir = Math.sign(toward - from)
+      const next = dir > 0 ? pts.find((p) => p > from + 2) : [...pts].reverse().find((p) => p < from - 2)
+      if (next !== undefined && Math.abs(target - from) < 2 && Math.abs(toward - from) > Math.min(PUSH, Math.abs(next - from) * 0.15)) {
+        target = next
       }
       anchor = target
       const distance = Math.abs(target - scrollY)
       if (distance < 2) { freeTarget = null; return }
       freeTarget = target
       lenis.scrollTo(target, {
-        duration: Math.min(0.75, Math.max(0.35, distance / 900)),
+        duration: Math.min(1.1, Math.max(0.4, distance / 800)),
         easing: easeOut,
         force: true,
         onComplete: () => { freeTarget = null },
@@ -250,7 +256,7 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
     /** After the wheel goes quiet, settle on the project the scroll was heading for. */
     const snapSoon = (zone: [number, number]) => {
       clearTimeout(snapTimer)
-      snapTimer = window.setTimeout(() => snapTo(zone, freeTarget ?? scrollY), 150)
+      snapTimer = window.setTimeout(() => snapTo(zone, freeTarget ?? scrollY), 180)
     }
 
     // A dialog (the contact form) is open: the camera holds still and the page doesn't scroll
@@ -269,6 +275,7 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       const now = performance.now()
       const newGesture = now - lastInput > QUIET
       lastInput = now
+      if (newGesture) gestureStart = freeTarget ?? scrollY
       if (locked) return
       if (Math.abs(e.deltaY) < 1 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)
@@ -285,6 +292,7 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       step(Math.sign(dy))
     }
 
+    const TOUCH = 1.5 // on touch screens, the page moves this much per pixel of finger
     let touchY: number | null = null
     let touchFrom = 0 // scroll position when the finger went down
     let touchZone: [number, number] | undefined
@@ -293,6 +301,7 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       clearTimeout(snapTimer)
       touchY = e.touches.length === 1 && !modalOpen() ? e.touches[0].clientY : null
       touchFrom = scrollY
+      gestureStart = scrollY
       touchZone = locked ? undefined : zoneAt(scrollY)
       samples = []
     }
@@ -303,8 +312,8 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
       lastInput = performance.now()
       const dy = touchY - e.touches[0].clientY
       if (touchZone && !locked) {
-        // free stretch: the strip follows the finger; swiping on from an end leaves it
-        const want = touchFrom + dy
+        // the camera follows the finger (a little faster than it, so a swipe covers a scene)
+        const want = touchFrom + dy * TOUCH
         const [a, b] = touchZone
         if ((want > b + 40 && touchFrom >= b - 2) || (want < a - 40 && touchFrom <= a + 2)) {
           touchZone = undefined
