@@ -50,6 +50,7 @@
 
 [data-motion="full"] .st-win { visibility: hidden; opacity: 0; transform: scale(.92); }
 [data-motion="full"] .boys-content { transform: translateY(100%); }
+[data-motion="full"] .scene-work { transform: translateY(100%); }
 [data-motion="full"] .work-side > *,
 [data-motion="full"] .work-infos,
 [data-motion="full"] .work-count { visibility: hidden; opacity: 0; transform: translateY(24px); }

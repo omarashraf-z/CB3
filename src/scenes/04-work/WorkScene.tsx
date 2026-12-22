@@ -5,20 +5,15 @@ import { useReached } from '../../camera/progress'
 import { PROJECTS, coverSrc, type Project } from '../../content/projects'
 import { coverSvg } from '../../art/covers'
 import { GigDialog } from './GigDialog'
-import { CHARACTERS } from '../../content/characters'
 import site from '../../content/site.json'
 import { cap, two } from '../../lib/text'
-import { shot, windowShot } from '../03-boys/BoysScene'
 import './work.css'
 
 /** Timings, in screens of scrolling. */
-const APPROACH = 0.15 // the title and the window names fade out
-const DIVE = 0.9 // the camera pushes straight ahead, through the middle window
-const ARRIVE = 0.25 // the work comes in
+const TILT = 0.9 // the camera tilts on up the wall, as from the studio to the boys
 const STEP = 0.6 // from one project to the next
-const IN = APPROACH + DIVE + ARRIVE
+const IN = TILT
 const N = PROJECTS.length
-const MIDDLE = Math.floor(CHARACTERS.length / 2)
 
 export const workLength = IN + (N - 1) * STEP
 export const workRests = PROJECTS.map((_, i) => IN + i * STEP)
@@ -58,7 +53,8 @@ function Card({ p, i, load, open }: { p: Project; i: number; load: boolean; open
 
 /**
  * SCENE 04 · THE WORK
- * From the boys' five windows, the camera pushes straight ahead through the middle one into a gallery. The campaigns line up in a strip;
+ * From the boys' five windows, the camera tilts on up the building (the same move as from the studio
+ * to the boys): the windows slide up out of view and the gallery comes up from below. The campaigns line up in a strip;
  * scrolling moves along it like a normal page, and it settles on one campaign at a time.
  */
 export function WorkScene() {
@@ -66,16 +62,17 @@ export function WorkScene() {
   const load = useReached(2) || mode === 'reduced'
 
   useSceneTimeline('work', (tl) => {
-    const D = APPROACH + DIVE
-    // from the five windows, straight ahead into the middle one and through it
-    tl.to('.boys-head, .bw-label', { autoAlpha: 0, duration: 0.2 }, 0)
-      .to('.boys-row', { ...shot(() => windowShot(MIDDLE)), duration: DIVE, ease: 'power2.in' }, APPROACH)
-      .to('.scene-work', { autoAlpha: 1, duration: DIVE * 0.45 }, APPROACH + DIVE * 0.55)
+    const D = TILT
+    // tilt on up: the boys' windows (and the wall) slide up out of view, the gallery comes up from below
+    tl.to('.boys-content', { y: () => -innerHeight, duration: TILT, ease: 'power2.inOut' }, 0)
+      .to('.studio-wall', { y: () => -2 * innerHeight, duration: TILT, ease: 'power2.inOut' }, 0)
+      // switched on just after the boys' stop, never on it: a visible scene catches clicks
+      .to('.scene-work', { autoAlpha: 1, duration: 0.02 }, 0.02)
+      .to('.scene-work', { y: 0, duration: TILT, ease: 'power2.inOut' }, 0)
       .set('.scene-boys, .scene-studio', { autoAlpha: 0 }, D)
-      .to('.work-side > *, .work-infos, .work-count', { autoAlpha: 1, y: 0, stagger: 0.04, duration: ARRIVE, ease: 'power2.out' }, D)
-      .to('.strip-wrap', { autoAlpha: 1, x: 0, duration: ARRIVE, ease: 'power2.out' }, D)
-      .to('.card[data-i="0"]', { opacity: 1, duration: ARRIVE * 0.6 }, D + ARRIVE * 0.4)
-      .to('.work-info[data-i="0"]', { autoAlpha: 1, y: 0, duration: ARRIVE * 0.6 }, D + ARRIVE * 0.4)
+      // the gallery rises with everything already in it, as the boys' floor does
+      .set('.work-side > *, .work-infos, .work-count, .strip-wrap, .work-info[data-i="0"]', { autoAlpha: 1, x: 0, y: 0 }, 0.02)
+      .set('.card[data-i="0"]', { opacity: 1 }, 0.02)
 
     // project to project: the strip follows the scroll exactly
     PROJECTS.slice(1).forEach((_, j) => {
@@ -118,7 +115,7 @@ export function WorkScene() {
   }
 
   return (
-    <section className="scene scene-work" id="scene-work" aria-labelledby="work-title">
+    <section className="scene scene-work" id="scene-work" aria-labelledby="work-title" data-layer>
       <div className="work-room" data-layer>
         <header className="work-side">
           <p className="label">{w.label}</p>
