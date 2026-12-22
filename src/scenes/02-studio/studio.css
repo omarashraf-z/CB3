@@ -82,9 +82,9 @@
 /* the work: a window onto the latest campaign */
 .st-work { cursor: pointer; }
 .st-work .pane { display: flex; flex-direction: column; }
-.work-cover { width: 100%; flex: 1; min-height: 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.work-cover { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .st-work:hover .work-cover { transform: scale(1.04); }
-.work-code { position: absolute; left: calc(16 * var(--u)); top: calc(16 * var(--u)); color: #ecebe8; }
+.work-code { position: absolute; left: calc(16 * var(--u)); top: calc(16 * var(--u)); color: #ecebe8; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
 .work-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   height: calc(80 * var(--u)); padding: 0 calc(16 * var(--u)); flex: none;

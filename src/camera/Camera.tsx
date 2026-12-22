@@ -124,7 +124,7 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
         if (sc.free) frees.push([t + sc.free[0], t + sc.free[1]])
         t += sc.length
       })
-      if (master.duration() > total) console.warn('A scene runs past its length; check the scene timelines.')
+      if (master.duration() > total + 1e-6) console.warn('A scene runs past its length; check the scene timelines.')
       restsRef.current = rests
       // The whole journey scrolls like a page: the camera follows the scroll, and when the
       // scrolling stops it settles on a stop. (Scenes can still mark their own stretch with
@@ -293,9 +293,16 @@ export function Camera({ scenes, mode, overlay, children }: { scenes: SceneDef[]
     // behind it. Only the dialog itself may scroll, if it's taller than a small phone screen.
     const openDialog = () => document.querySelector<HTMLDialogElement>('dialog[open]')
     const modalOpen = () => !!openDialog()
+    /** The wheel or finger is over something inside the open dialog that can scroll (it, or a part of it). */
     const dialogScrolls = (t: EventTarget | null) => {
       const d = openDialog()
-      return !!d && d.scrollHeight > d.clientHeight && t instanceof Node && d.contains(t)
+      if (!d || !(t instanceof Node) || !d.contains(t)) return false
+      for (let el: Element | null = t instanceof Element ? t : t.parentElement; el; el = el.parentElement) {
+        const oy = getComputedStyle(el).overflowY
+        if (el.scrollHeight > el.clientHeight + 1 && (el === d || oy === 'auto' || oy === 'scroll')) return true
+        if (el === d) break
+      }
+      return false
     }
 
     const onWheel = (e: WheelEvent) => {

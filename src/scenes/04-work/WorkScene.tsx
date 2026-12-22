@@ -1,8 +1,10 @@
 import gsap from 'gsap'
+import { useRef, useState } from 'react'
 import { useCamera, useSceneTimeline } from '../../camera/Camera'
 import { useReached } from '../../camera/progress'
 import { PROJECTS, coverSrc, type Project } from '../../content/projects'
-import { coverSvg, darkCover } from '../../art/covers'
+import { coverSvg } from '../../art/covers'
+import { GigDialog } from './GigDialog'
 import { CHARACTERS } from '../../content/characters'
 import site from '../../content/site.json'
 import { cap, two } from '../../lib/text'
@@ -32,22 +34,22 @@ const currentProject = () => Math.round(-Number(gsap.getProperty('.strip', 'x'))
 
 function Cover({ p, i, load }: { p: Project; i: number; load: boolean }) {
   const src = coverSrc(p)
-  if (src) return load ? <img src={src} alt="" loading="lazy" decoding="async" /> : null
+  if (src) return load ? <img src={src} alt="" loading="lazy" decoding="async" style={{ objectPosition: p.focus || undefined }} /> : null
   return <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: coverSvg(i) }} />
 }
 
-function Card({ p, i, load }: { p: Project; i: number; load: boolean }) {
-  const img = (
-    <div className="card-img">
-      <Cover p={p} i={i} load={load} />
-      <span className={`label card-code${darkCover(i) && !p.cover ? ' light' : ''}`}>{p.code}</span>
-    </div>
-  )
+/** A campaign in the strip. Clicking it opens the campaign: all its photos and the credits. */
+function Card({ p, i, load, open }: { p: Project; i: number; load: boolean; open: (i: number) => void }) {
   return (
     <li className="card" data-i={i}>
-      {p.link ? <a href={p.link} target="_blank" rel="noreferrer" aria-label={`${p.title}: see the work`}>{img}</a> : img}
+      <button type="button" className="card-open" onClick={() => open(i)} aria-label={`${p.title}, ${p.line}: see the photos and credits`}>
+        <span className="card-img">
+          <Cover p={p} i={i} load={load} />
+          <span className="card-more label">{p.photos.length} photos · credits ↗</span>
+        </span>
+      </button>
       <p className="card-title"><span className="t">{p.title}</span><span className="label">{p.year}</span></p>
-      <p className="card-client">{p.client}</p>
+      <p className="card-client">{p.line}</p>
       <ul className="card-tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
     </li>
   )
@@ -89,6 +91,16 @@ export function WorkScene() {
     })
   })
 
+  // the campaign that's open (all its photos and the credits)
+  const gigRef = useRef<HTMLDialogElement>(null)
+  const [gig, setGig] = useState<number | null>(null)
+  const open = (i: number) => {
+    setGig(i)
+    document.documentElement.classList.add('modal-open')
+    gigRef.current?.showModal()
+  }
+  const dialog = <GigDialog ref={gigRef} p={gig === null ? null : PROJECTS[gig]} />
+
   const move = (d: number) => goTo('work', Math.min(N - 1, Math.max(0, currentProject() + d)))
   const w = site.work
 
@@ -98,8 +110,9 @@ export function WorkScene() {
         <div className="work-list">
           <p className="label">{w.label}</p>
           <h2 id="work-title" className="t">{w.title}</h2>
-          <ol>{PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} load />)}</ol>
+          <ol>{PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} load open={open} />)}</ol>
         </div>
+        {dialog}
       </section>
     )
   }
@@ -115,7 +128,7 @@ export function WorkScene() {
           {PROJECTS.map((p, i) => (
             <div key={p.id} className="work-info" data-i={i}>
               <p>{cap(p.blurb)}</p>
-              {p.link && <a className="btn btn-solid" href={p.link} target="_blank" rel="noreferrer">See the work ↗</a>}
+              <button type="button" className="btn btn-solid" onClick={() => open(i)}>See the campaign ↗</button>
             </div>
           ))}
         </div>
@@ -131,9 +144,10 @@ export function WorkScene() {
           <span className="work-track"><span className="work-progress" style={{ transform: `scaleX(${1 / N})` }} /></span>
         </div>
         <div className="strip-wrap">
-          <ol className="strip" data-layer>{PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} load={load} />)}</ol>
+          <ol className="strip" data-layer>{PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} load={load} open={open} />)}</ol>
         </div>
       </div>
+      {dialog}
     </section>
   )
 }

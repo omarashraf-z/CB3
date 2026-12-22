@@ -34,9 +34,9 @@
   box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
 }
 .hit-form::backdrop { background: rgba(14, 14, 13, .4); }
-/* while the form is open, the whole page behind it is blurred */
+/* while a window (the form, a campaign) is open, the whole page behind it is blurred */
 .hd, .slate { transition: filter .35s ease; }
-.form-open .stage, .form-open .hd, .form-open .slate { filter: blur(12px); }
+.modal-open .stage, .modal-open .hd, .modal-open .slate { filter: blur(12px); }
 .hit-form form { padding: 32px 36px 30px; }
 .hit-top { display: flex; justify-content: space-between; align-items: center; }
 .hit-top .label { opacity: .6; }

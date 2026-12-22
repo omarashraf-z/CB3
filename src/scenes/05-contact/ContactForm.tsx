@@ -36,7 +36,7 @@ export const ContactForm = forwardRef<HTMLDialogElement>(function ContactForm(_,
   // rendered straight into <body>, outside the scenes, so it never inherits their hidden states
   return createPortal(
     <dialog ref={ref} className="hit-form" aria-labelledby="hit-title"
-      onClose={() => document.documentElement.classList.remove('form-open')}
+      onClose={() => document.documentElement.classList.remove('modal-open')}
       onClick={(e) => { if (e.target === e.currentTarget) close() }}>
       <form onSubmit={send}>
         <p className="hit-top"><span className="label">{cap(c.cta)}</span>

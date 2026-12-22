@@ -1,70 +1,166 @@
 {
-  "_note": "The work, in the order the film strip shows it. Placeholders built from the case studies in the brand book: replace or add your own. cover: an image file in public/projects/ (leave empty for a drawn placeholder). link: where 'see the work' goes (Instagram post, Vimeo, Behance…), or empty. tags: what the boys did, lowercase.",
+  "_note": "The work, in the order the strip shows it: the campaigns from the gigs section of cityyboys.com. title: the brand, big. line: the line under it. blurb: beside the strip (lowercase; the page capitalises the first letter). cover: the photo on the card (a file in public/projects/; empty = a grey placeholder). focus: which part of the cover to keep when it's cropped (CSS object-position). photos: every photo of the campaign, shown when it's opened. credits: one line per role; @handles become Instagram links. link: an outside link (Instagram post, Vimeo…), or empty.",
   "projects": [
     {
-      "id": "swts",
-      "code": "SWTS-001",
-      "title": "Four jobs. One pair.",
-      "client": "Streetwear Egypt",
-      "year": "2026",
-      "tags": ["casting", "direction", "film", "stills"],
-      "blurb": "most denim ads are shot on jeans that have never been worn before. we cast four people who wear theirs out for a living.",
-      "cover": "",
+      "id": "hermanos",
+      "title": "Hermanos",
+      "line": "Launch campaign",
+      "year": "",
+      "tags": [
+        "creative production",
+        "art direction",
+        "photography",
+        "styling",
+        "video"
+      ],
+      "blurb": "the launching campaign for hermanos.",
+      "cover": "hermanos-1.jpg",
+      "focus": "50% 50%",
+      "photos": [
+        "hermanos-1.jpg",
+        "hermanos-2.jpg",
+        "hermanos-3.jpg",
+        "hermanos-4.jpg"
+      ],
+      "credits": [
+        "Creative Producer @youssefhesham_7",
+        "Art director & Photographer @ysnraws",
+        "Retoucher & Editor",
+        "Stylist @amrhesham",
+        "Assistant Stylist Omar ayman",
+        "Videographer & Editor @khaledvli",
+        "Assistant Video @dozz",
+        "Models FAROUK, PIERRE, EYAD"
+      ],
       "link": ""
     },
     {
-      "id": "waldorf",
-      "code": "WA-002",
-      "title": "Christmas at the Waldorf.",
-      "client": "Waldorf Astoria Cairo",
-      "year": "2025",
-      "tags": ["direction", "styling", "cinematography"],
-      "blurb": "the brief said luxury. the challenge was making it breathe.",
-      "cover": "",
+      "id": "waldorf-christmas",
+      "title": "Waldorf Astoria Cairo",
+      "line": "Christmas campaign",
+      "year": "",
+      "tags": [
+        "film",
+        "production",
+        "art direction",
+        "styling",
+        "hair & makeup"
+      ],
+      "blurb": "the christmas campaign for waldorf astoria cairo.",
+      "cover": "waldorf-christmas-1.jpg",
+      "focus": "50% 50%",
+      "photos": [
+        "waldorf-christmas-1.jpg",
+        "waldorf-christmas-2.jpg",
+        "waldorf-christmas-3.jpg",
+        "waldorf-christmas-4.jpg"
+      ],
+      "credits": [
+        "Filmmaker @khaledvli",
+        "Producer @youssefhesham_7",
+        "Creative & Art Director @byfarahelkadi",
+        "AD @moe.dorgham",
+        "Assistant Art Director @sarahmohy",
+        "Assistant art director @colournia",
+        "Stylist @mostafawaheed",
+        "Hairstylist @elwarshastyle",
+        "Mua @aselelkomy",
+        "Gaffer @ahmed_gomaa_gaffer",
+        "Models @paula_saba @kenzieekhmahmoud @alfred._.alex @georgeazmyy @marwantaelab @magabrielasl"
+      ],
+      "link": ""
+    },
+    {
+      "id": "waldorf-launch",
+      "title": "Waldorf Astoria Cairo",
+      "line": "Launch campaign",
+      "year": "",
+      "tags": [
+        "direction",
+        "production",
+        "styling",
+        "hair & makeup"
+      ],
+      "blurb": "the launching campaign for waldorf astoria cairo.",
+      "cover": "waldorf-launch-1.jpg",
+      "focus": "34% 50%",
+      "photos": [
+        "waldorf-launch-1.jpg",
+        "waldorf-launch-2.jpg",
+        "waldorf-launch-3.jpg",
+        "waldorf-launch-4.jpg"
+      ],
+      "credits": [
+        "Director and Dop @bassem_eldabour",
+        "Executive Producer @youssefhesham_7",
+        "Assist Producer @kareemsafwatt",
+        "Stylist @mostafawaheed",
+        "Gaffer @ahmed_gomaa_gaffer",
+        "Mua @luka",
+        "Hairstylist tamer",
+        "Models @mandyyiihabb @lilsweetmarcy @mohamedhusseinc"
+      ],
       "link": ""
     },
     {
       "id": "magrabi",
-      "code": "MAG-003",
-      "title": "Precision in frame.",
-      "client": "Magrabi & DoctorM",
-      "year": "2025",
-      "tags": ["lighting", "casting", "wardrobe"],
-      "blurb": "healthcare that feels trustworthy, not clinical.",
-      "cover": "",
+      "title": "Magrabi & DoctorM",
+      "line": "Eyewear campaign",
+      "year": "",
+      "tags": [
+        "production",
+        "video",
+        "photography",
+        "styling",
+        "makeup"
+      ],
+      "blurb": "our latest for magrabi and doctorm eyewear.",
+      "cover": "magrabi-1.jpg",
+      "focus": "50% 50%",
+      "photos": [
+        "magrabi-1.jpg",
+        "magrabi-2.jpg",
+        "magrabi-3.jpg"
+      ],
+      "credits": [
+        "Production @cityboystudio",
+        "Producer @youssefhesham_7",
+        "Assistant producer @kareemsafwatt",
+        "Videographer @alyabolaban",
+        "Photography @ysnraws",
+        "Assistant @_aliamr_",
+        "Stylist @mahmoudsaad_",
+        "MUA @sagdahelshamy",
+        "Models @tfpmodels_ @shimaasaied__ @kenzieelshahawy @cairofreakk @amrhesham_10 @omgfizaa @gabi.opr111"
+      ],
       "link": ""
     },
     {
-      "id": "hermanos",
-      "code": "HER-004",
-      "title": "A brand, launched.",
-      "client": "Hermanos",
-      "year": "2025",
-      "tags": ["photography", "direction", "makeup", "styling", "graffiti"],
-      "blurb": "photographers, directors, makeup, styling and graffiti artists. one set.",
-      "cover": "",
-      "link": ""
-    },
-    {
-      "id": "born-in-cairo",
-      "code": "BIC-005",
-      "title": "Born in Cairo.",
-      "client": "Editorial",
-      "year": "2025",
-      "tags": ["editorial", "photography"],
-      "blurb": "magazine-cover logic. huge place name, partner marks along the bottom.",
-      "cover": "",
-      "link": ""
-    },
-    {
-      "id": "y-studios",
-      "code": "YS-006",
-      "title": "Q4 desert. 03 looks.",
-      "client": "Y Studios",
-      "year": "2025",
-      "tags": ["creative direction", "production"],
-      "blurb": "three looks, one desert, one long day.",
-      "cover": "",
+      "id": "sirocco",
+      "title": "Sirocco Wear",
+      "line": "Campaign",
+      "year": "",
+      "tags": [
+        "production",
+        "film",
+        "photography"
+      ],
+      "blurb": "our latest for sirocco wear.",
+      "cover": "sirocco-1.jpg",
+      "focus": "50% 50%",
+      "photos": [
+        "sirocco-1.jpg",
+        "sirocco-2.jpg",
+        "sirocco-3.jpg",
+        "sirocco-4.jpg"
+      ],
+      "credits": [
+        "Production @cityboystudio",
+        "Filmmaker @khaledvli",
+        "Photographer @ysnraws",
+        "Producer @youssefhesham_7",
+        "Models @omgfizaa @kulthouumm @mariamaladdin_"
+      ],
       "link": ""
     }
   ]
