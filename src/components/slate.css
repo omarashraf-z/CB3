@@ -1,0 +1,9 @@
+.slate {
+  position: fixed; left: 32px; right: 32px; bottom: 20px; z-index: 40;
+  display: flex; justify-content: space-between; pointer-events: none;
+  color: #ecebe8; opacity: .82; transition: opacity .4s, color .4s;
+}
+.slate[data-scene="work"] { color: var(--ink); }
+.slate[data-scene="contact"] { opacity: 0; }
+[data-motion="reduced"] .slate { display: none; }
+@media (max-width: 600px) { .slate { left: 18px; right: 18px; bottom: 14px; font-size: 9px; } }

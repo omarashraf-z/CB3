@@ -1,0 +1,54 @@
+/* Cityboys Studio: colours, fonts and sizes. Change the look here. */
+@font-face { font-family: "ZT Nature"; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/zt-nature.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-weight: 400; font-display: swap; src: url("../assets/fonts/space-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-weight: 700; font-display: swap; src: url("../assets/fonts/space-mono-700.woff2") format("woff2"); }
+
+:root {
+  /* brand */
+  --orange: #FF5411;
+  --display: "ZT Nature", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* day (the default) */
+  --bg: #ecebe8;
+  --ink: #1b1b1b;
+  --line: rgba(0, 0, 0, .14);
+  --header: rgba(236, 235, 232, .94);
+  --sky: #ecebe8;
+  --strip: rgba(236, 235, 232, .9);
+  --ghost: rgba(0, 0, 0, .35);
+
+  /* the building, up close (same by day and night) */
+  --wall: #262524;
+  --wall-line: #2f2e2d;
+  --frame: #121212;
+  --sill: #3b3a38;
+  --pane: #ecebe8;
+  --pane-ink: #1b1b1b;
+  --on-wall: #ecebe8;
+
+  /* greys of the rooms and covers */
+  --g1: #dcdad6;
+  --g2: #c5c2bd;
+  --g3: #a5a29d;
+  --g4: #6f6c68;
+  --g5: #2b2a29;
+
+  --theme-time: 1.2s;
+  --header-h: 60px;
+  /* one design unit: 1px of the 1440 × 900 design, scaled to the screen */
+  --u: min(1vw / 14.4, 1vh / 9);
+}
+
+[data-theme="night"] {
+  --bg: #0e0e0d;
+  --ink: #ecebe8;
+  --line: rgba(255, 255, 255, .14);
+  --header: rgba(14, 14, 13, .92);
+  --sky: #0e0e0d;
+  --strip: rgba(11, 11, 10, .85);
+  --ghost: rgba(242, 238, 230, .45);
+  --wall: #1c1b1a;
+  --wall-line: #252423;
+  --pane: #efe7d6; /* lit windows at night */
+}

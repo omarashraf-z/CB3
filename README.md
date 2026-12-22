@@ -1,7 +1,56 @@
 # Cityboys Studio
 
-The new Cityboys website: a monochrome Cairo skyline, a camera that zooms from the city into the
-studio, the boys' windows and the work, with a night mode where the moon rises over the city.
+The Cityboys website: one page that works like a camera. You start over a monochrome Cairo skyline,
+and every scroll takes you closer: into one building and its windows (who we are), up the wall to
+the boys' five lit rooms and into each one, through the middle window into the work, and back out
+to the city to get in touch. A night-mode switch in the header turns the city to night and the moon
+rises over it.
 
-The site itself arrives in the first pull request. Every push to `main` publishes to GitHub Pages;
-every pull request gets its own preview link.
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| All the text (city, about, who we are, the boys, work titles, contact, email and socials) | `src/content/site.json` |
+| The boys: job, name, one-liner, image, room | `src/content/characters.json` |
+| The work: titles, clients, tags, covers, links | `src/content/projects.json` |
+| Character images (drop in PNGs; the build makes small WebP copies) | `public/characters/` |
+| Project cover images (drop in JPG/PNG; empty `cover` = a grey placeholder) | `public/projects/` |
+| Colours (day and night), fonts, sizes | `src/styles/tokens.css` |
+| The Cairo skyline (layers, buildings, mosques, Cairo Tower, the Citadel) | `src/city/skyline.ts` |
+| Night mode and the moon | `src/theme/theme.ts`, `src/city/skyline.css` |
+| What's in each boy's room | `src/art/rooms.ts` |
+| Placeholder covers | `src/art/covers.ts` |
+| Logos from the brand book (never redrawn) | `src/brand/marks.ts` |
+| The scene list (order, scroll length, stops) | `src/scenes/index.tsx` |
+| One folder per scene | `src/scenes/01-city/` … `05-contact/` |
+| The camera (scroll timeline, one scroll = one stop, the snapping strip) | `src/camera/` |
+
+## How it moves
+
+One sticky stage holds the five scenes. A single GSAP timeline, driven by ScrollTrigger, plays as
+the page scrolls; each scene adds its own camera moves through `useSceneTimeline` and lists its stops.
+
+- **One scroll = one stop.** Any wheel notch, swipe or arrow key glides to the next stop and never
+  stops in between. Home / End jump to the first / last stop.
+- **The work strip** scrolls like a normal page and settles on one campaign at a time.
+- **Phones** get their own layouts (and one extra stop in the studio, where the wall slides up).
+- **Reduced motion:** if the visitor's device asks for less motion, the scenes are plain sections one
+  under the other, with nothing zooming.
+- **Night mode** is remembered on the visitor's device.
+
+## The contact form
+
+"Hit up the boys" opens a form (name, phone, message). Send opens Gmail with the email written and
+addressed to `contact.email` in `site.json`; the site itself stores nothing.
+
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
+Every pull request gets its own preview link, posted as a comment (`.github/workflows/preview.yml`).

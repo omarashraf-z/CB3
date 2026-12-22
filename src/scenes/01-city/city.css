@@ -1,0 +1,18 @@
+.scene-city { background: var(--sky); transition: background-color var(--theme-time); }
+.city-copy {
+  position: absolute; inset: var(--header-h) 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 40px;
+  padding: calc(68 * var(--u)) calc(56 * var(--u)) 0;
+}
+.city-head .label { opacity: .6; margin-bottom: calc(22 * var(--u)); }
+.city-wm { width: calc(560 * var(--u)); height: auto; }
+.city-side { width: max(280px, calc(330 * var(--u))); padding-top: calc(22 * var(--u)); }
+.city-side p { font-size: max(14px, calc(16 * var(--u))); line-height: 1.6; opacity: .8; }
+.city-btns { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .city-copy { flex-direction: column; gap: 22px; padding: 34px 22px 0; }
+  .city-wm { width: min(100%, 420px); }
+  .city-head .label { margin-bottom: 16px; }
+  .city-side { width: auto; padding-top: 0; }
+}
