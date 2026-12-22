@@ -36,6 +36,8 @@ export const GigDialog = forwardRef<HTMLDialogElement, { p: Project | null }>(fu
   const [view, setView] = useState<number | null>(null)
   useEffect(() => setView(null), [p])
   const n = p?.photos.length ?? 0
+  // landscape photos take the whole width (found once each photo has loaded)
+  const [wide, setWide] = useState<Record<string, boolean>>({})
   const go = (d: number) => setView((v) => (v === null ? v : (v + d + n) % n))
   return createPortal(
     <dialog ref={ref} className="gig" aria-labelledby="gig-title"
@@ -53,8 +55,9 @@ export const GigDialog = forwardRef<HTMLDialogElement, { p: Project | null }>(fu
           <button type="button" className="gig-close" onClick={close} aria-label="Close">×</button>
           <div className="gig-photos">
             {p.photos.map((f, i) => (
-              <button key={f} type="button" className="gig-thumb" onClick={() => setView(i)} aria-label={`Photo ${i + 1} of ${n}: see it on its own`}>
-                <img src={photoSrc(f)} alt={`${p.title}, ${p.line.toLowerCase()}: photo ${i + 1}`} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+              <button key={f} type="button" className={`gig-thumb${wide[f] ? ' wide' : ''}`} onClick={() => setView(i)} aria-label={`Photo ${i + 1} of ${n}: see it on its own`}>
+                <img src={photoSrc(f)} alt={`${p.title}, ${p.line.toLowerCase()}: photo ${i + 1}`} loading={i < 4 ? 'eager' : 'lazy'} decoding="async"
+                  onLoad={(e) => { const im = e.currentTarget; if (im.naturalWidth > im.naturalHeight && !wide[f]) setWide((w) => ({ ...w, [f]: true })) }} />
               </button>
             ))}
           </div>

@@ -111,10 +111,11 @@
   background: rgba(0, 0, 0, .04);
 }
 /* medium photos, two across, all the same size: click one to see it on its own */
-/* two across; the photo sets the height (4:5) */
-.gig-thumb { display: block; flex: 0 0 calc((100% - 14px) / 2); width: calc((100% - 14px) / 2); position: relative; overflow: hidden; background: var(--g1); cursor: zoom-in; }
-.gig-thumb img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
-.gig-thumb:hover img { transform: scale(1.04); }
+/* every photo whole, never cropped: upright ones two across, landscape ones across the full width */
+.gig-thumb { display: block; flex: 0 0 calc((100% - 14px) / 2); width: calc((100% - 14px) / 2); min-height: 60px; position: relative; overflow: hidden; background: var(--g1); cursor: zoom-in; }
+.gig-thumb img { width: 100%; height: auto; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+.gig-thumb:hover img { transform: scale(1.03); }
+.gig-thumb.wide { flex-basis: 100%; width: 100%; }
 .gig-thumb::after {
   content: "↗"; position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; font-size: 13px;
@@ -165,6 +166,7 @@
   .gig-side { order: -1; border-left: 0; border-bottom: 1px solid var(--line); padding: 18px 20px 24px; }
   .gig-photos { padding: 12px; gap: 10px; }
   .gig-thumb { flex-basis: calc((100% - 10px) / 2); width: calc((100% - 10px) / 2); }
+  .gig-thumb.wide { flex-basis: 100%; width: 100%; }
   .viewer { position: fixed; }
   .viewer img { max-width: 100%; max-height: calc(100% - 140px); }
   .viewer-prev, .viewer-next { top: auto; bottom: 22px; transform: none; }
