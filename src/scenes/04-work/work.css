@@ -106,10 +106,10 @@
 }
 .gig-photos {
   overflow-y: auto; overscroll-behavior: contain; padding: 18px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: start;
   background: rgba(0, 0, 0, .04);
 }
-/* small photos, all the same size: click one to see it on its own */
+/* medium photos, two across, all the same size: click one to see it on its own */
 .gig-thumb { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--g1); cursor: zoom-in; }
 .gig-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
 .gig-thumb:hover img { transform: scale(1.04); }
