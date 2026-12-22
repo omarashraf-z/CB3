@@ -45,3 +45,5 @@ img, svg { display: block; }
 }
 .round svg { width: 18px; height: 18px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); display: inline-block; flex: none; }
+/* a window that opens takes the focus itself; it shouldn't wear the focus ring (its controls still do) */
+dialog:focus-visible { outline: none; }
