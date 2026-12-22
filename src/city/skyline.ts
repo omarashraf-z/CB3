@@ -124,8 +124,13 @@ function specks(seed: number, color: string) {
   for (let i = 0; i < 30; i++) s += `<rect x="${n(r() * 1440)}" y="${n(90 + r() * 300)}" width="${n(1 + r() * 1.6)}" height="${n(1 + r() * 1.6)}" fill="${color}" opacity="${n(0.3 + r() * 0.4)}"/>`
   return s
 }
-const birds = (color: string) => color === 'none' ? '' : [[1190, 352, 1], [1214, 340, 0.8], [1234, 358, 0.9]]
-  .map(([x, y, k]) => `<path d="M${x - 6 * k} ${y + 2 * k} q${6 * k} -6 ${6 * k} 0 q0 -6 ${6 * k} 0" fill="none" stroke="${color}" stroke-width="1.2"/>`).join('')
+/**
+ * Three birds, in the open sky between the wordmark and the text on the right (skyline units).
+ * Drawn apart from the skyline image (src/city/Skyline.tsx) so they can hide where the text would
+ * cover them (phones) and at night.
+ */
+export const BIRDS: [number, number, number][] = [[846, 252, 1], [870, 240, 0.8], [890, 258, 0.9]]
+export const birdPath = ([x, y, k]: [number, number, number]) => `M${x - 6 * k} ${y + 2 * k} q${6 * k} -6 ${6 * k} 0 q0 -6 ${6 * k} 0`
 
 /** The drawing space every skyline layer shares: 1440 × 900, anchored to the bottom of the screen. */
 export const VIEWBOX = '0 0 1440 900'
@@ -134,7 +139,7 @@ export const ASPECT = 'xMidYMax slice'
 /** The skyline as a complete SVG document (transparent sky: the page colour shows through). */
 export function skylineSvg(P: Palette, seed = 60) {
   const L = P.layers
-  const body = `${specks(seed, P.speck)}${birds(P.bird)}
+  const body = `${specks(seed, P.speck)}
   ${cairoTower(260, 700, 330, P.tower)}${citadel(1150, 690, P.citadel)}
   ${cairoRow(seed * 101 + 17, { base: 700, hMin: 80, hMax: 190, wMin: 26, wMax: 64, fill: L[0][0], win: L[0][1], lit: P.lit[0], mosques: 0.08, towers: 0.16, gap: [1130, 1280] })}
   ${cairoRow(seed * 211 + 53, { base: 760, hMin: 60, hMax: 200, wMin: 34, wMax: 82, fill: L[1][0], win: L[1][1], lit: P.lit[1], mosques: 0.16, towers: 0.1 })}
