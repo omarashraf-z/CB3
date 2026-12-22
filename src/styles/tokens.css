@@ -26,6 +26,7 @@
   --pane: #ecebe8;
   --pane-ink: #1b1b1b;
   --on-wall: #ecebe8;
+  --glow: 0 0 0 rgba(255, 186, 96, 0); /* light from the windows onto the wall: none by day */
 
   /* greys of the rooms and covers */
   --g1: #dcdad6;
@@ -48,7 +49,12 @@
   --sky: #0e0e0d;
   --strip: rgba(11, 11, 10, .85);
   --ghost: rgba(242, 238, 230, .45);
-  --wall: #1c1b1a;
-  --wall-line: #252423;
-  --pane: #efe7d6; /* lit windows at night */
+  /* night on the building: the wall goes dark, the windows glow with the lamps on inside */
+  --wall: #0f0f0e;
+  --wall-line: #1a1918;
+  --frame: #060606;
+  --sill: #1c1b1a;
+  --pane: #f2e4c4;
+  --glow: 0 0 calc(90 * var(--u)) rgba(255, 186, 96, .22);
+  --g1: #d9cdb4;
 }

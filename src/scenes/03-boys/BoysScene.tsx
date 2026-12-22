@@ -97,7 +97,8 @@ export function BoysScene() {
     // tilt up: the studio's windows slide down out of view, the boys' floor comes up
     tl.to('.studio-content', { yPercent: -100, duration: TILT, ease: 'power2.inOut' }, 0)
       .to('.studio-wall', { backgroundPositionY: () => `-${innerHeight}px`, duration: TILT, ease: 'power2.inOut' }, 0)
-      .set('.scene-boys', { autoAlpha: 1 }, 0)
+      // switched on just after the studio stop, never on it: a visible scene catches clicks
+      .to('.scene-boys', { autoAlpha: 1, duration: 0.02 }, 0.02)
       .to('.boys-content', { y: 0, duration: TILT, ease: 'power2.inOut' }, 0)
 
     CHARACTERS.forEach((_, i) => {
