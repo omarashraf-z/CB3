@@ -18,6 +18,11 @@
 [data-theme="night"] .sky-night, [data-theme="night"] .sky-moon { opacity: 1; }
 [data-theme="night"] .sky-day { opacity: 0; }
 
+/* the birds fly by day, and only where the sky is open: on phones the words fill it */
+.sky-birds { transition: opacity var(--theme-time) ease; }
+[data-theme="night"] .sky-birds { opacity: 0; }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) { .sky-birds { display: none; } }
+
 /* the moon rises from behind the buildings when night falls */
 .moon {
   transform: translateY(560px);
