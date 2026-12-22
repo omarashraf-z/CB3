@@ -23,9 +23,15 @@
   overflow: hidden;
 }
 
-/* Set by the camera while scrolling: big layers move on the GPU, then redraw sharp at rest.
-   Scenes mark their moving layers with [data-layer]. */
-.cam-moving [data-layer] { will-change: transform; }
+/* The big layers the camera slides and fades ([data-layer]) live on the GPU for good. Handing them
+   back to be redrawn whenever the camera stopped made the picture flash for a frame on large
+   screens. (The row of the boys' windows, which zooms, is not one of them: it is always drawn
+   at full sharpness for its zoom.) */
+[data-motion="full"] [data-layer] { will-change: transform; }
+
+/* A cut (a jump across the site): the picture dips out and back in. */
+.stage { transition: opacity .38s ease, filter .35s ease; }
+.cam-cut .stage { opacity: 0; transition: opacity .22s ease, filter .35s ease; }
 
 /* ---------------------------------------------------------------------------------------------
    Where every scene starts, before the camera gets to it (full motion only). The camera's moves
