@@ -9,11 +9,11 @@ import { SCENE_IDS } from '../scenes/ids'
 import { ThemeToggle } from './ThemeToggle'
 import './header.css'
 
+/** In the order the camera visits them. (Contact: the "Hit up the boys" button.) */
 const NAV = [
-  { id: 'work', label: 'Work' },
   { id: 'studio', label: 'Studio' },
   { id: 'boys', label: 'The boys' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'work', label: 'Work' },
 ]
 
 /** Cairo's time, live: the studio's clock. */

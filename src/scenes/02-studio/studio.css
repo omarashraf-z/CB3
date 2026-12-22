@@ -12,8 +12,10 @@
   border: calc(9 * var(--u)) solid var(--frame);
   background: var(--pane);
   color: var(--pane-ink);
-  transition: background-color var(--theme-time);
+  box-shadow: var(--glow);
+  transition: background-color var(--theme-time), border-color var(--theme-time), box-shadow var(--theme-time);
 }
+.st-win::after, .bw-glass::after { transition: background-color var(--theme-time); }
 .st-win::after, .bw-glass::after {
   content: ""; position: absolute; pointer-events: none;
   left: calc(-17 * var(--u)); right: calc(-17 * var(--u));
@@ -44,6 +46,7 @@
 
 /* the crew: a dark window, the roles in big type, solid and outlined */
 .st-crew { background: #141413; color: var(--on-wall); }
+[data-theme="night"] .st-crew { background: #0b0b0a; }
 .st-crew .pane { padding: calc(22 * var(--u)) calc(22 * var(--u)); }
 .crew-top { display: flex; justify-content: space-between; }
 .crew-top .label:first-child { opacity: .6; }

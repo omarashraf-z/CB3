@@ -57,3 +57,12 @@
   .boy-nav { margin-top: 16px; }
   .boy-nav .btn { padding: 12px 16px; font-size: 13px; }
 }
+
+/* night: the lamps are on in the rooms (a warm light over the whole room) */
+.bw-glass::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 200, 130, .34), rgba(140, 80, 24, .38));
+  mix-blend-mode: multiply;
+  opacity: 0; transition: opacity var(--theme-time);
+}
+[data-theme="night"] .bw-glass::before { opacity: 1; }

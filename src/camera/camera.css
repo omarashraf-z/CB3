@@ -79,3 +79,9 @@
   [data-motion="reduced"] .studio-grid { height: auto; margin: 26px 18px 40px; }
   [data-motion="reduced"] .boys-head, [data-motion="reduced"] .boys-row, [data-motion="reduced"] .boy-infos { margin-left: 20px; margin-right: 20px; }
 }
+
+/* Only the scene the camera is on takes clicks: the others are see-through to the pointer. */
+.stage > .scene { pointer-events: none; }
+.stage > .scene > * { pointer-events: auto; }
+.stage > .scene .boy-infos { pointer-events: none; }
+.stage > .scene .boy-info { pointer-events: auto; }

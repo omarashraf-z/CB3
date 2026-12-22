@@ -64,3 +64,14 @@
 .work-list h2 { font-size: 48px; margin: 10px 0 30px; }
 .work-list ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; }
 .work-list .card { flex: none; }
+
+/* night: the gallery lights come on over the strip */
+.work-room::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 60% at 62% 30%, rgba(255, 196, 120, .13), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 14% 40%, rgba(255, 196, 120, .06), transparent 70%);
+  opacity: 0; transition: opacity var(--theme-time);
+}
+[data-theme="night"] .work-room::before { opacity: 1; }
+[data-theme="night"] .card-img { box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
