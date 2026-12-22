@@ -106,12 +106,14 @@
 }
 .gig-photos {
   overflow-y: auto; overscroll-behavior: contain; padding: 18px;
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: start;
+  /* a wrapping row, not a grid: each row is measured once the photo widths are known, so photos never spill into the gaps */
+  display: flex; flex-wrap: wrap; gap: 14px; align-content: flex-start; align-items: flex-start;
   background: rgba(0, 0, 0, .04);
 }
 /* medium photos, two across, all the same size: click one to see it on its own */
-.gig-thumb { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--g1); cursor: zoom-in; }
-.gig-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+/* two across; the photo sets the height (4:5) */
+.gig-thumb { display: block; flex: 0 0 calc((100% - 14px) / 2); width: calc((100% - 14px) / 2); position: relative; overflow: hidden; background: var(--g1); cursor: zoom-in; }
+.gig-thumb img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
 .gig-thumb:hover img { transform: scale(1.04); }
 .gig-thumb::after {
   content: "↗"; position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%;
@@ -161,7 +163,8 @@
   .gig-side .card-tags { display: flex; }
   .gig-photos, .gig-side { overflow: visible; }
   .gig-side { order: -1; border-left: 0; border-bottom: 1px solid var(--line); padding: 18px 20px 24px; }
-  .gig-photos { grid-template-columns: 1fr 1fr; padding: 12px; gap: 8px; }
+  .gig-photos { padding: 12px; gap: 10px; }
+  .gig-thumb { flex-basis: calc((100% - 10px) / 2); width: calc((100% - 10px) / 2); }
   .viewer { position: fixed; }
   .viewer img { max-width: 100%; max-height: calc(100% - 140px); }
   .viewer-prev, .viewer-next { top: auto; bottom: 22px; transform: none; }
