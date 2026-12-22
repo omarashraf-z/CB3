@@ -1,5 +1,5 @@
 {
-  "_note": "The boys, in the order the camera visits their windows (left to right). image: a file in public/characters/. room: what's in their room (model, director, designer, photographer, stylist; see src/art/rooms.ts). name: shown under the job when set. line: their one-liner.",
+  "_note": "The boys, in the order the camera visits their windows (left to right). image: a file in public/characters/. room: what's in their room (model, director, designer, photographer, stylist; see src/art/rooms.ts). name and line: kept for later (not shown since the close-ups were removed).",
   "characters": [
     { "id": "model", "name": "", "job": "model", "image": "character-1.png", "room": "model", "line": "always camera-ready. the ball stays." },
     { "id": "director", "name": "", "job": "director", "image": "character-2.png", "room": "director", "line": "calls action. calls lunch. calls the shots." },

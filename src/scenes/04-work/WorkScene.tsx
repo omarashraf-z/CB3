@@ -12,12 +12,13 @@ import { shot, windowShot } from '../03-boys/BoysScene'
 import './work.css'
 
 /** Timings, in screens of scrolling. */
-const APPROACH = 0.15 // the last boy's details fade out
-const DIVE = 0.9 // the camera keeps going: straight through his window
+const APPROACH = 0.15 // the title and the window names fade out
+const DIVE = 0.9 // the camera pushes straight ahead, through the middle window
 const ARRIVE = 0.25 // the work comes in
 const STEP = 0.6 // from one project to the next
 const IN = APPROACH + DIVE + ARRIVE
 const N = PROJECTS.length
+const MIDDLE = Math.floor(CHARACTERS.length / 2)
 
 export const workLength = IN + (N - 1) * STEP
 export const workRests = PROJECTS.map((_, i) => IN + i * STEP)
@@ -57,7 +58,7 @@ function Card({ p, i, load, open }: { p: Project; i: number; load: boolean; open
 
 /**
  * SCENE 04 · THE WORK
- * The camera flies on through the last boy's window into a gallery. The campaigns line up in a strip;
+ * From the boys' five windows, the camera pushes straight ahead through the middle one into a gallery. The campaigns line up in a strip;
  * scrolling moves along it like a normal page, and it settles on one campaign at a time.
  */
 export function WorkScene() {
@@ -65,11 +66,10 @@ export function WorkScene() {
   const load = useReached(2) || mode === 'reduced'
 
   useSceneTimeline('work', (tl) => {
-    const last = CHARACTERS.length - 1
     const D = APPROACH + DIVE
-    // from the last boy's close-up, the camera keeps going: into his window and through it
-    tl.to(`.boy-info[data-i="${last}"]`, { autoAlpha: 0, y: -14, duration: 0.15 }, 0)
-      .to('.boys-row', { ...shot(() => windowShot(last, true)), duration: DIVE, ease: 'power2.in' }, APPROACH)
+    // from the five windows, straight ahead into the middle one and through it
+    tl.to('.boys-head, .bw-label', { autoAlpha: 0, duration: 0.2 }, 0)
+      .to('.boys-row', { ...shot(() => windowShot(MIDDLE)), duration: DIVE, ease: 'power2.in' }, APPROACH)
       .to('.scene-work', { autoAlpha: 1, duration: DIVE * 0.45 }, APPROACH + DIVE * 0.55)
       .set('.scene-boys, .scene-studio', { autoAlpha: 0 }, D)
       .to('.work-side > *, .work-infos, .work-count', { autoAlpha: 1, y: 0, stagger: 0.04, duration: ARRIVE, ease: 'power2.out' }, D)
