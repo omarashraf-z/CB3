@@ -75,3 +75,64 @@
 }
 [data-theme="night"] .work-room::before { opacity: 1; }
 [data-theme="night"] .card-img { box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
+
+/* a card opens its campaign */
+.card-open { display: block; width: 100%; text-align: left; cursor: pointer; }
+.card-open .card-img { display: block; }
+.card-more {
+  position: absolute; left: 12px; bottom: 12px; padding: 7px 10px;
+  background: rgba(14, 14, 13, .72); color: #ecebe8; font-size: 9.5px; letter-spacing: .12em;
+  opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s;
+}
+.card-open:hover .card-more, .card-open:focus-visible .card-more { opacity: 1; transform: none; }
+.card-open:hover .card-img > :first-child { transform: scale(1.03); }
+@media (hover: none) { .card-more { opacity: 1; transform: none; } }
+
+/* ---------- a campaign, opened: the photos on the left, the credits on the right ---------- */
+.gig {
+  width: min(1180px, calc(100vw - 28px)); height: min(860px, calc(100dvh - 28px));
+  max-width: none; max-height: none; padding: 0; border: 0;
+  background: var(--bg); color: var(--ink);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .45);
+}
+.gig::backdrop { background: rgba(14, 14, 13, .45); }
+.gig-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); height: 100%; }
+/* always in the corner, whatever is scrolled */
+.gig-close {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 40px; height: 40px; border-radius: 50%; font-size: 24px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--bg); box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+}
+.gig-photos {
+  overflow-y: auto; overscroll-behavior: contain; padding: 14px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start;
+  background: rgba(0, 0, 0, .04);
+}
+.gig-photos img { width: 100%; height: auto; display: block; background: var(--g1); }
+/* the first photo full width; landscape shots too */
+.gig-photos img:first-child { grid-column: 1 / -1; }
+.gig-side { overflow-y: auto; overscroll-behavior: contain; padding: 26px 30px 30px; border-left: 1px solid var(--line); }
+.gig-top { display: flex; align-items: center; min-height: 40px; padding-right: 44px; }
+.gig-top .label { opacity: .55; }
+.gig-side h3 { font-size: 44px; margin-top: 18px; }
+.gig-line { margin-top: 8px; font-size: 15px; opacity: .65; }
+.gig-blurb { margin-top: 18px; font-size: 16px; line-height: 1.6; opacity: .85; }
+.gig-side .card-tags { margin-top: 16px; }
+.gig-credits-title { margin-top: 28px; opacity: .55; }
+.gig-credits { margin-top: 10px; }
+.gig-credits li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.gig-credits a { font-weight: 600; margin-right: .35em; }
+.gig-credits a:hover { color: var(--orange); }
+.gig-link { margin-top: 22px; }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .gig { height: calc(100dvh - 20px); width: calc(100vw - 20px); }
+  /* phones: one scrolling column, the title and credits first, then the photos */
+  .gig-inner { display: flex; flex-direction: column; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+  .gig-close { order: -2; position: sticky; top: 10px; align-self: flex-end; margin: 10px 10px -50px 0; flex: none; }
+  .gig-side .card-tags { display: flex; }
+  .gig-photos, .gig-side { overflow: visible; }
+  .gig-side { order: -1; border-left: 0; border-bottom: 1px solid var(--line); padding: 18px 20px 24px; }
+  .gig-photos { grid-template-columns: 1fr; }
+  .gig-side h3 { font-size: 34px; }
+}

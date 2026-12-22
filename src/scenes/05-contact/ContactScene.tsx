@@ -48,7 +48,7 @@ export function ContactScene() {
           <p>{cap(c.body)}</p>
           <div className="contact-btns">
             {c.email
-              ? <button type="button" className="btn btn-solid" onClick={() => { document.documentElement.classList.add('form-open'); formRef.current?.showModal() }}>{cap(c.cta)} ↗</button>
+              ? <button type="button" className="btn btn-solid" onClick={() => { document.documentElement.classList.add('modal-open'); formRef.current?.showModal() }}>{cap(c.cta)} ↗</button>
               : <a className="btn btn-solid" href={fallbackHref()} target="_blank" rel="noreferrer">{cap(c.cta)} ↗</a>}
             {c.instagram && <a className="round" href={`https://instagram.com/${c.instagram}`} target="_blank" rel="noreferrer" aria-label={`Instagram (@${c.instagram})`}><InstagramIcon /></a>}
             {c.tiktok && <a className="round" href={`https://www.tiktok.com/@${c.tiktok}`} target="_blank" rel="noreferrer" aria-label={`TikTok (@${c.tiktok})`}><TikTokIcon /></a>}

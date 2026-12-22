@@ -3,7 +3,7 @@ import { useCamera, useSceneTimeline } from '../../camera/Camera'
 import { Mark } from '../../brand/Mark'
 import { studio } from '../../brand/marks'
 import { coverSvg } from '../../art/covers'
-import { PROJECTS } from '../../content/projects'
+import { PROJECTS, coverSrc } from '../../content/projects'
 import site from '../../content/site.json'
 import { cap } from '../../lib/text'
 import './studio.css'
@@ -36,7 +36,7 @@ export function StudioScene({ compact }: { compact: boolean }) {
     tl.to('.city-copy', { autoAlpha: 0, y: -40, duration: 0.3, ease: 'power1.in' }, 0)
       .to('.city-sky', { scale: 4.2, duration: 1, ease: 'power2.in' }, 0)
       .to('.scene-studio', { autoAlpha: 1, duration: 0.35 }, 0.55)
-      .to('.st-win', { autoAlpha: 1, scale: 1, stagger: 0.05, duration: 0.3, ease: 'power2.out' }, 0.75)
+      .to('.st-win', { autoAlpha: 1, scale: 1, stagger: 0.05, duration: 0.3, ease: 'power2.out' }, 0.7) // the last window lands right on the stop
       .set('.scene-city', { autoAlpha: 0 }, ZOOM)
     if (compact) tl.to('.studio-grid', { y: () => -pan(), duration: PAN, ease: 'power2.inOut' }, ZOOM)
   })
@@ -83,9 +83,11 @@ export function StudioScene({ compact }: { compact: boolean }) {
 
           <button type="button" className="st-win st-work" onClick={() => goTo('work')} aria-label={`${W.work.title}: the work`}>
             <span className="pane">
-              <svg className="work-cover" viewBox="0 0 300 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
-                dangerouslySetInnerHTML={{ __html: coverSvg(0, 300, 250) }} />
-              {work && <span className="label work-code">{work.code}</span>}
+              {work && coverSrc(work)
+                ? <img className="work-cover" src={coverSrc(work)!} alt="" loading="lazy" decoding="async" style={{ objectPosition: work.focus || undefined }} />
+                : <svg className="work-cover" viewBox="0 0 300 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
+                  dangerouslySetInnerHTML={{ __html: coverSvg(0, 300, 250) }} />}
+              {work && <span className="label work-code">{work.title}</span>}
               <span className="work-bar">
                 <span><span className="label">{W.work.label}</span><span className="t">{W.work.title}</span></span>
                 <span className="arrow" aria-hidden="true">↗</span>

@@ -19,9 +19,9 @@ npm run dev
 | --- | --- |
 | All the text (city, about, who we are, the boys, work titles, contact, email and socials) | `src/content/site.json` |
 | The boys: job, name, one-liner, image, room | `src/content/characters.json` |
-| The work: titles, clients, tags, covers, links | `src/content/projects.json` |
+| The work: the campaigns (title, line, blurb, tags, cover, all photos, credits) | `src/content/projects.json` |
 | Character images (drop in PNGs; the build makes small WebP copies) | `public/characters/` |
-| Project cover images (drop in JPG/PNG; empty `cover` = a grey placeholder) | `public/projects/` |
+| Campaign photos (JPG/PNG; the build makes WebP copies; empty `cover` = a grey placeholder) | `public/projects/` |
 | Colours (day and night), fonts, sizes | `src/styles/tokens.css` |
 | The Cairo skyline (layers, buildings, mosques, Cairo Tower, the Citadel) | `src/city/skyline.ts` |
 | Night mode and the moon | `src/theme/theme.ts`, `src/city/skyline.css` |
@@ -48,6 +48,13 @@ the page scrolls; each scene adds its own camera moves through `useSceneTimeline
 - **Reduced motion:** if the visitor's device asks for less motion, the scenes are plain sections one
   under the other, with nothing zooming.
 - **Night mode** is remembered on the visitor's device.
+
+## The work
+
+The campaigns come from the gigs section of cityyboys.com. Each is one entry in
+`src/content/projects.json`. Clicking a campaign (or "See the campaign") opens it: every photo, and
+the full credits, one line per role, where each `@handle` links to its Instagram. To add a campaign,
+drop its photos into `public/projects/` and add an entry.
 
 ## The contact form
 
