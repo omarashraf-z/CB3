@@ -91,12 +91,16 @@ export function BoysScene() {
   const { mode, goTo } = useCamera()
   // the boys load once the camera reaches the studio, so they're there on arrival
   const load = useReached(1) || mode === 'reduced'
-  useEffect(() => { if (load) CHARACTERS.forEach((c) => { const im = new Image(); im.src = characterSrc(c) }) }, [load])
+  // fetch and decode them ahead of time, off the main thread, so their first frame on screen never stalls
+  useEffect(() => {
+    if (!load) return
+    CHARACTERS.forEach((c) => { const im = new Image(); im.decoding = 'async'; im.src = characterSrc(c); im.decode?.().catch(() => {}) })
+  }, [load])
 
   useSceneTimeline('boys', (tl) => {
     // tilt up: the studio's windows slide down out of view, the boys' floor comes up
     tl.to('.studio-content', { yPercent: -100, duration: TILT, ease: 'power2.inOut' }, 0)
-      .to('.studio-wall', { backgroundPositionY: () => `-${innerHeight}px`, duration: TILT, ease: 'power2.inOut' }, 0)
+      .to('.studio-wall', { y: () => -innerHeight, duration: TILT, ease: 'power2.inOut' }, 0)
       // switched on just after the studio stop, never on it: a visible scene catches clicks
       .to('.scene-boys', { autoAlpha: 1, duration: 0.02 }, 0.02)
       .to('.boys-content', { y: 0, duration: TILT, ease: 'power2.inOut' }, 0)
@@ -117,7 +121,7 @@ export function BoysScene() {
 
   return (
     <section className="scene scene-boys" id="scene-boys" aria-labelledby="boys-title">
-      <div className="boys-content">
+      <div className="boys-content" data-layer>
         <header className="boys-head">
           <div>
             <p className="label">The boys</p>

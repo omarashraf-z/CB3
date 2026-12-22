@@ -12,6 +12,8 @@
 .stage > .scene {
   position: absolute;
   inset: 0;
+  /* each scene is its own island: a change inside it never re-lays-out the others */
+  contain: layout paint style;
 }
 
 /* Reduced motion: no camera. Scenes are plain sections, one under the other. */
@@ -49,7 +51,7 @@
 [data-motion="full"] .strip-wrap { visibility: hidden; opacity: 0; transform: translateX(60px); }
 [data-motion="full"] .card { opacity: .42; }
 [data-motion="full"] .work-info { visibility: hidden; opacity: 0; transform: translateY(12px); }
-[data-motion="full"] .contact-sky { transform: scale(2.4); }
+[data-motion="full"] .contact-sky { transform: scale(1.6); }
 [data-motion="full"] .contact-copy > *,
 [data-motion="full"] .contact-strip { visibility: hidden; opacity: 0; transform: translateY(24px); }
 
