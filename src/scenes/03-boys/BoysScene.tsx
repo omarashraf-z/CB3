@@ -12,27 +12,6 @@ const TILT = 0.9 // the camera tilts up the wall to the boys' floor
 export const boysLength = TILT
 export const boysRests = [TILT]
 
-type Shot = { x: number; y: number; scale: number }
-
-/**
- * The camera right up against window `i`, so close that the window fills the whole screen (the
- * way into the work): the row of windows is scaled and moved to get there.
- */
-export function windowShot(i: number): Shot {
-  const row = document.querySelector<HTMLElement>('.boys-row')
-  const win = document.querySelector<HTMLElement>(`.bw[data-i="${i}"] .bw-glass`)
-  if (!row || !win) return { x: 0, y: 0, scale: 1 }
-  const vw = innerWidth, vh = innerHeight
-  // the window's place in the row (the row is its offset parent)
-  const wx = win.offsetLeft + win.offsetWidth / 2
-  const wy = win.offsetTop + win.offsetHeight / 2
-  const s = Math.max(vw / win.offsetWidth, vh / win.offsetHeight) * 1.25
-  const cx = vw / 2, cy = vh / 2
-  // the row scales from its top-left corner; offsets ignore transforms, so this stays stable
-  return { scale: s, x: cx - (row.offsetLeft + s * wx), y: cy - (row.offsetTop + s * wy) }
-}
-export const shot = (f: () => Shot) => ({ scale: () => f().scale, x: () => f().x, y: () => f().y })
-
 function Room({ c, load }: { c: Character; load: boolean }) {
   const ch = ROOM_H * 0.64
   return (
