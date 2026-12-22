@@ -1,0 +1,7 @@
+node_modules
+dist
+*.tsbuildinfo
+.DS_Store
+public/*/optimized
+# stray screenshots from local checks
+/*.png
